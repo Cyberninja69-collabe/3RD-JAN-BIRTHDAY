@@ -1,0 +1,6 @@
+{
+  "name": "Rudransh — A Little World of Surprises",
+  "description": "An interactive, animated birthday adventure crafted for Rudransh featuring a companion mascot, keepsake envelope, memory gallery, fun zone, mystery gift, and cake celebration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
