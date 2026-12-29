@@ -202,7 +202,7 @@ export interface BirthdayConfig {
 export const DEFAULT_BIRTHDAY_CONFIG: BirthdayConfig = {
   recipientName: 'Aadvika',
   senderName: 'Rudransh',
-  siteTitle: 'For Aadvika · 3rd January',
+  siteTitle: 'Special Surprise',
   intro: {
     kicker: '3rd January',
     greeting: 'Hey {{name}}!',
@@ -233,14 +233,14 @@ export const DEFAULT_BIRTHDAY_CONFIG: BirthdayConfig = {
     salutation: 'Dear {{name}},',
     paragraphs: [
       'Pata hai, ye letter likhne se pehle maine bahut socha tha ki shuruaat kahan se karun. Tumhari tareef karna aasaan thodi hai, Madam Ji! Samajh hi nahi aa raha tha pehle kya likhun aur kya chhodun. Khair, bhool-chook maaf. Let\'s start!',
-      'Dekho, tumhari baat ho aur khubsurti ki nahi, ye nahi ho sakta! Sabse pehle tumhari aankhein—seriously itni pyaari hain ki kabhi-kabhi bas dekhta hi reh jaata hoon. Tumne Bhagwan ko bhi daanta hoga, pakka likhwa lo, tabhi itne aaram se tumko banaya hai!',
-      'Waise pata hai, ek koi ladki hai jo Snapchat delete karke baithi hai, messages dekhkar kabhi-kabhi gayab ho jaati hai. Ab main kya samjhun? Naya boyfriend mil gaya ya Naman ka call aa raha hai? Varna... let me guess, shaadi toh nahi ho rahi aapki? 😂',
+      'Dekho, tumhari baat ho aur khubsurti ki nahi, ye nahi ho sakta! Sabse pehle tumhari aankhein—seriously itni pyaari hain ki kabhi-kabhi bas dekhta hi reh jaata hoon. Tumne Bhagwan ko bhi daanta hoga, pakka likhwa lo, tabhi itne aaram se tumko banaya hai! Yeah, I know yeh baat main bahut baar bol chuka hoon, par kya karun—na hi tumhare jaisa jhooth bol sakta hoon aur na hi tumhari burai kar sakta hoon.',
+      'Waise pata hai, ek koi ladki hai jo Snapchat delete karke baithi hai, messages dekhkar kabhi-kabhi gayab ho jaati hai. Ab main kya samjhun? Naya boyfriend mil gaya ya Naman ka call aa raha hai? Varna... let me guess, shaadi toh nahi ho rahi aapki?',
       'Waise AAV-MAN naam kaisa lag raha hai??',
       'Well, back on the topic!',
       'Ek memory jo shayad kabhi nahi bhoolunga — 22 August 2026, 9:26 PM. Tumhara woh "I HATE U" wala jhooth! Seedha-seedha nahi bola gaya toh jhooth bol rahi ho? Wahh! Sach bataun, us waqt jo khushi hui thi, explain karna mushkil hai.',
       'Kabhi-kabhi sochta hoon ki tum saamne hoti ho toh itna chup kyun ho jaata hoon. Ghar pe poori planning hoti hai ki aaj ye bolunga, woh bolunga—par tumhare aate hi sab gayab!',
-      'Waise beakal ladki, maine tumse 2 cheezein maangi thi—abhi tak nahi mili! 1. Tumhari aankhon ka map — kabhi khayi mein gir gaya toh bahar kaise aaunga? 2. Rent! Mere dimaag mein itni jagah jo occupy kar rahi ho, uska rent kab de rahi ho? 😂',
-      'Mushkil se 2 saal bache hain, ismein toh nahi khone wala hoon tumko... Par college ke baad bhool toh nahi jaogi na? Ek promise yaad hai na—chahe kuch bhi ho jaaye, main tumhe kabhi nahi bhoolunga. I meant every word of it.',
+      'Waise beakal ladki, maine tumse 2 cheezein maangi thi—abhi tak nahi mili! 1. Tumhari aankhon ka map — kabhi khayi mein gir gaya toh bahar kaise aaunga? 2. Rent! Mere dimaag mein itni jagah jo occupy kar rahi ho, uska rent kab de rahi ho?',
+      'Mushkil se 2 saal bache hain, ismein toh nahi khone wala hoon tumko... Par college ke baad bhool toh nahi jaogi na? Ek promise yaad hai na—chahe kuch bhi ho jaaye, main tumhe kabhi nahi bhoolunga. Ab toh confirm karke bol raha hoon, kabhi nahi bhool paunga.',
       'Bas hamesha aise hi rehna — thodi funny, thodi pagal aur meri favourite!',
       'Aur haan, birthday hai toh aaj gussa thoda kam karna. Baaki Naman ko bol dunga, tumhare ghar aa jaayega—akela feel nahi karogi na! (IS WALE KE LIYE SACCHI SORRY!) 😂',
     ],
@@ -396,7 +396,7 @@ export const DEFAULT_BIRTHDAY_CONFIG: BirthdayConfig = {
   },
 };
 
-export const CONFIG_STORAGE_KEY = 'birthday-surprises-config-v17';
+export const CONFIG_STORAGE_KEY = 'birthday-surprises-config-v19';
 
 export function loadStoredConfig(): BirthdayConfig {
   if (typeof window === 'undefined') {

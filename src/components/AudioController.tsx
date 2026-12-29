@@ -212,7 +212,7 @@ export const AudioController: React.FC<AudioControllerProps> = ({
     const el = new Audio();
     el.src = effectiveSrc;
     el.preload = 'metadata';
-    el.loop = false; // We handle smooth outro fade + configurable loop/replay cleanly
+    el.loop = loopEnabledRef.current; // Native loop fallback guarantees automatic replay even when RAF is throttled
     el.volume = 0;
     el.setAttribute('playsinline', '');
     el.setAttribute('data-testid', 'persistent-soundtrack-audio');
@@ -235,9 +235,10 @@ export const AudioController: React.FC<AudioControllerProps> = ({
       setIsPlaying(false);
     };
     const handleEnded = () => {
-      if (loopEnabledRef.current && musicEnabledRef.current && !mutedRef.current) {
+      if (loopEnabledRef.current && !mutedRef.current) {
         el.currentTime = 0;
         currentGainRef.current = 0;
+        setTrackEnded(false);
         void el.play().catch(() => {
           setPlaybackBlocked(true);
         });
@@ -353,6 +354,12 @@ export const AudioController: React.FC<AudioControllerProps> = ({
       setPlaybackBlocked(true);
     }
   }, []);
+
+  useEffect(() => {
+    const el = musicElRef.current;
+    if (!el) return;
+    el.loop = loopEnabled;
+  }, [loopEnabled]);
 
   useEffect(() => {
     const el = musicElRef.current;

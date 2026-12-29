@@ -153,7 +153,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
         kind: 'pink',
         imgSrc: config.media.cutouts.pink.shy,
         imgAlt: 'Shy smiling pink mascot',
-        comment: 'Chalo Madam Ji, bhool-chook maaf—start karte hain! 🥺',
+        comment: 'Chalo Madam Ji, bhool-chook maaf—start karte hain!',
       };
     }
     if (idx === 1) {
@@ -162,7 +162,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
         kind: 'blue',
         imgSrc: config.media.cutouts.blue.shocked,
         imgAlt: 'Surprised blue mascot',
-        comment: 'Whoa! Bhagwan ko daantne wali line solid thi 😂✨',
+        comment: 'Sach mein, itni tareef bhi kam hi lagti hai! ✨',
       };
     }
     if (idx === 2) {
@@ -171,7 +171,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
         kind: 'pink',
         imgSrc: config.media.cutouts.pink.hug_heart,
         imgAlt: 'Pink mascot hugging a heart',
-        comment: 'Oho! Naman + shaadi joke? Ab pakka gussa aayega 😂',
+        comment: 'Oho! Naman + shaadi joke? Ab pakka gussa aayega',
       };
     }
     return null;
@@ -186,7 +186,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
       return (
         <>
           <p>{before.trim()}</p>
-          <p className="font-display mt-2 text-center text-lg font-bold tracking-wide text-[#B82E63] sm:text-xl">
+          <p className="font-display mt-2.5 text-center text-xl font-bold tracking-wide text-[#B82E63] sm:text-2xl">
             Let&apos;s start! ✨
           </p>
         </>
@@ -196,28 +196,28 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
     // Highlight "AAV-MAN" bigger in color + "??" and attach a compact cropped BATMAN VS AAV-MAN sticker
     if (text.includes('AAV-MAN')) {
       return (
-        <div className="my-1 flex flex-col items-center text-center">
-          <p className="text-[13px] font-medium text-[#3E2431] sm:text-[14.5px]">
+        <div className="my-1.5 flex flex-col items-center text-center">
+          <p className="text-[15.5px] font-medium text-[#3E2431] sm:text-[16px]">
             Waise{' '}
-            <strong className="font-display text-lg font-extrabold tracking-wide text-[#B82E63] sm:text-xl">
+            <strong className="font-display text-xl font-extrabold tracking-wide text-[#B82E63] sm:text-2xl">
               AAV-MAN
             </strong>{' '}
             naam kaisa lag raha hai
-            <strong className="ml-0.5 text-base font-extrabold text-[#C8325D] sm:text-lg">
+            <strong className="ml-0.5 text-lg font-extrabold text-[#C8325D] sm:text-xl">
               ??
             </strong>
           </p>
           <div
             data-testid="batman-vs-aavman-card"
-            className="mx-auto mt-2 flex w-full max-w-[235px] flex-col items-center rounded-2xl border border-[#E7C699] bg-gradient-to-b from-[#FFF9FB] to-[#FFF4E8] px-3 py-2 text-center shadow-[0_8px_18px_-12px_rgba(120,44,72,0.28)] sm:max-w-[270px]"
+            className="mx-auto mt-2 flex w-full max-w-[172px] flex-col items-center rounded-2xl border border-[#E7C699] bg-gradient-to-b from-[#FFF9FB] to-[#FFF4E8] px-2.5 py-1.5 text-center shadow-[0_8px_18px_-12px_rgba(120,44,72,0.28)] sm:max-w-[220px]"
           >
             <img
               src="/assets/custom/batman_vs_aavman.png"
               alt="Batman vs Aav-Man sticker"
               draggable={false}
-              className="h-auto w-[142px] object-contain drop-shadow-[0_8px_12px_rgba(58,27,42,0.16)] sm:w-[172px]"
+              className="h-auto w-[104px] object-contain drop-shadow-[0_6px_10px_rgba(58,17,42,0.14)] sm:w-[140px]"
             />
-            <p className="mt-1 text-[10.5px] font-medium italic text-[#8A5169]">
+            <p className="mt-1 text-[10px] font-medium italic text-[#8A5169]">
               (Naman + {config.recipientName}) · Zyada seriously mat lena! 😂
             </p>
           </div>
@@ -227,7 +227,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
 
     if (text === 'Well, back on the topic!') {
       return (
-        <p className="font-display text-center text-xs font-semibold italic text-[#9E2B57] sm:text-sm">
+        <p className="font-display text-center text-[14px] font-semibold italic text-[#9E2B57] sm:text-[15px]">
           Well, back on the topic!
         </p>
       );
@@ -253,7 +253,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
       return (
         <div>
           <p>{intro}</p>
-          <ul className="mt-1.5 space-y-1 rounded-xl border border-[#ECD3BE] bg-[#FFF8F2] px-3 py-2 text-[12px] leading-[1.52] text-[#452435] sm:text-[13.5px]">
+          <ul className="mt-2 space-y-1.5 rounded-xl border border-[#ECD3BE] bg-[#FFF8F2] px-3.5 py-2.5 text-[15px] leading-[1.62] text-[#452435] sm:text-[15.5px]">
             <li>
               <strong className="text-[#8E1F4D]">1.</strong> {item1.replace(/^1\.\s*/, '')}
             </li>
@@ -628,15 +628,15 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
               <span aria-hidden="true" className="pointer-events-none absolute bottom-4 left-4 h-6 w-6 border-b-2 border-l-2 border-[#D4A466]/75" />
               <span aria-hidden="true" className="pointer-events-none absolute bottom-4 right-4 h-6 w-6 border-b-2 border-r-2 border-[#D4A466]/75" />
 
-              <div className="mb-4 flex flex-col items-center">
+              <div className="mb-3.5 flex flex-col items-center">
                 <div className="flex w-full items-center justify-center gap-3 sm:gap-5">
                   <span aria-hidden="true" className="h-px flex-1 max-w-[90px] bg-gradient-to-r from-transparent to-[#D9B174]" />
-                  <div className="relative h-22 w-22 shrink-0 overflow-hidden rounded-full border-2 border-[#DFB672] bg-gradient-to-b from-[#FFF8FB] to-[#FCE4EE] p-1 shadow-[0_14px_26px_-10px_rgba(140,42,80,0.34)] ring-4 ring-[#F8E9D0]/65 sm:h-26 sm:w-26">
+                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-[#DFB672] bg-gradient-to-b from-[#FFF8FB] to-[#FCE4EE] p-0.5 shadow-[0_10px_20px_-8px_rgba(140,42,80,0.3)] ring-3 ring-[#F8E9D0]/65 sm:h-20 sm:w-20">
                     <img
                       src={config.media.customStickers.couple.admire}
                       alt="Keepsake portrait crest"
                       draggable={false}
-                      className="h-full w-full translate-y-1.5 object-contain object-bottom"
+                      className="h-full w-full translate-y-1 object-contain object-bottom"
                     />
                   </div>
                   <span aria-hidden="true" className="h-px flex-1 max-w-[90px] bg-gradient-to-l from-transparent to-[#D9B174]" />
@@ -657,7 +657,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                 </div>
               </div>
 
-              <div className="space-y-2.5 text-[12.5px] leading-[1.58] text-[#3E2431] sm:space-y-3 sm:text-[14px] sm:leading-[1.64]">
+              <div className="space-y-3 text-[15.5px] leading-[1.68] text-[#3E2431] sm:space-y-3.5 sm:text-[16px] sm:leading-[1.72]">
                 {config.letter.paragraphs.map((para, idx) => {
                   const visible = revealedCount > idx;
                   const companion = getCompanionForParagraph(idx);
@@ -702,22 +702,22 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                                 src={companion.imgSrc}
                                 alt={companion.imgAlt}
                                 draggable={false}
-                                className="animate-float-gentle h-13 w-13 shrink-0 object-contain drop-shadow-[0_8px_12px_rgba(74,40,98,0.18)] sm:h-16 sm:w-16"
+                                className="animate-float-gentle h-10 w-10 shrink-0 object-contain drop-shadow-[0_6px_10px_rgba(74,40,98,0.16)] sm:h-14 sm:w-14"
                               />
-                              <div className="bubble-3d relative max-w-[180px] rounded-2xl border border-[#DFB98A] bg-white/98 px-2.5 py-1.5 text-left text-[10.5px] font-bold leading-snug text-[#3A1B2A] sm:max-w-[225px] sm:text-[11.5px]">
+                              <div className="bubble-3d relative max-w-[215px] rounded-2xl border border-[#DFB98A] bg-white/98 px-3 py-1.5 text-left text-[12.5px] font-bold leading-snug text-[#3A1B2A] sm:max-w-[250px] sm:text-[13px]">
                                 <span>{companion.comment}</span>
                               </div>
                             </>
                           ) : (
                             <>
-                              <div className="bubble-3d relative max-w-[180px] rounded-2xl border border-[#ECC9DC] bg-white/98 px-2.5 py-1.5 text-right text-[10.5px] font-bold leading-snug text-[#3A1B2A] sm:max-w-[225px] sm:text-[11.5px]">
+                              <div className="bubble-3d relative max-w-[215px] rounded-2xl border border-[#ECC9DC] bg-white/98 px-3 py-1.5 text-right text-[12.5px] font-bold leading-snug text-[#3A1B2A] sm:max-w-[250px] sm:text-[13px]">
                                 <span>{companion.comment}</span>
                               </div>
                               <img
                                 src={companion.imgSrc}
                                 alt={companion.imgAlt}
                                 draggable={false}
-                                className="animate-float-slow h-13 w-13 shrink-0 object-contain drop-shadow-[0_8px_12px_rgba(169,45,91,0.18)] sm:h-16 sm:w-16"
+                                className="animate-float-slow h-10 w-10 shrink-0 object-contain drop-shadow-[0_6px_10px_rgba(169,45,91,0.16)] sm:h-14 sm:w-14"
                               />
                             </>
                           )}
@@ -745,7 +745,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                       <Feather className="h-3.5 w-3.5 text-[#C68E3F]" />
                       <span>A Little Shayari For You</span>
                     </p>
-                    <div className="font-display relative mt-3 space-y-1 text-[14.5px] font-medium italic leading-relaxed text-[#421B2D] sm:text-[16px]">
+                    <div className="font-display relative mt-3 space-y-1.5 text-[16px] font-medium italic leading-relaxed text-[#421B2D] sm:text-[17px]">
                       {config.letter.shayari.map((line, i) => (
                         <p key={i}>{formatTemplateText(line, config.recipientName)}</p>
                       ))}
@@ -774,8 +774,8 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                   <p className="font-display text-lg font-bold text-[#A32C58] sm:text-xl">
                     {config.senderName} ❤️
                   </p>
-                  <div className="mt-5 flex items-center justify-center">
-                    <div className="relative z-10 h-18 w-18 overflow-hidden rounded-full border-2 border-[#DFB672] bg-gradient-to-b from-[#FFF8FB] to-[#FCE4EE] p-0.5 shadow-[0_10px_20px_-8px_rgba(140,42,80,0.3)] ring-2 ring-white/80 sm:h-22 sm:w-22">
+                  <div className="mt-4 flex items-center justify-center">
+                    <div className="relative z-10 h-13 w-13 overflow-hidden rounded-full border-2 border-[#DFB672] bg-gradient-to-b from-[#FFF8FB] to-[#FCE4EE] p-0.5 shadow-[0_8px_18px_-8px_rgba(140,42,80,0.28)] ring-2 ring-white/80 sm:h-18 sm:w-18">
                       <img
                         src={config.media.customStickers.aadvika.blush}
                         alt="Blushing Aadvika keepsake portrait"
@@ -783,10 +783,10 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                         className="h-full w-full translate-y-1 object-contain object-bottom"
                       />
                     </div>
-                    <span className="relative z-20 -mx-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-[#F3D192] bg-gradient-to-br from-[#C83B6C] to-[#8E1B47] shadow-md">
-                      <Heart className="h-3.5 w-3.5 fill-[#FFE9BF] text-[#FFE9BF]" />
+                    <span className="relative z-20 -mx-2 flex h-6 w-6 items-center justify-center rounded-full border border-[#F3D192] bg-gradient-to-br from-[#C83B6C] to-[#8E1B47] shadow-md">
+                      <Heart className="h-3 w-3 fill-[#FFE9BF] text-[#FFE9BF]" />
                     </span>
-                    <div className="relative z-10 h-18 w-18 overflow-hidden rounded-full border-2 border-[#DFB672] bg-gradient-to-b from-[#FFF8FB] to-[#F3EBF8] p-0.5 shadow-[0_10px_20px_-8px_rgba(74,40,98,0.28)] ring-2 ring-white/80 sm:h-22 sm:w-22">
+                    <div className="relative z-10 h-13 w-13 overflow-hidden rounded-full border-2 border-[#DFB672] bg-gradient-to-b from-[#FFF8FB] to-[#F3EBF8] p-0.5 shadow-[0_8px_18px_-8px_rgba(74,40,98,0.26)] ring-2 ring-white/80 sm:h-18 sm:w-18">
                       <img
                         src={config.media.customStickers.rudransh.smile}
                         alt="Smiling keepsake portrait"
@@ -870,12 +870,12 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                     Mission make-{config.recipientName}-smile: 100% complete! 💖
                   </p>
 
-                  <div className="relative z-20 mb-2 h-24 w-24 overflow-hidden rounded-full border-2 border-[#DFB672] bg-gradient-to-b from-[#FFF8FB] to-[#FCE4EE] p-1 shadow-[0_12px_22px_-8px_rgba(140,42,80,0.32)] ring-4 ring-white/80 sm:h-28 sm:w-28">
+                  <div className="relative z-20 mb-2 h-16 w-16 overflow-hidden rounded-full border-2 border-[#DFB672] bg-gradient-to-b from-[#FFF8FB] to-[#FCE4EE] p-0.5 shadow-[0_10px_18px_-8px_rgba(140,42,80,0.3)] ring-3 ring-white/80 sm:h-22 sm:w-22">
                     <img
                       src={config.media.customStickers.couple.heartHands}
                       alt="Heart hands keepsake medallion"
                       draggable={false}
-                      className="h-full w-full translate-y-1.5 object-contain object-bottom"
+                      className="h-full w-full translate-y-1 object-contain object-bottom"
                     />
                   </div>
 
@@ -884,19 +884,19 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                       src={config.media.cutouts.blue.celebrating}
                       alt="Celebrating blue mascot"
                       draggable={false}
-                      className="h-18 w-18 object-contain drop-shadow-[0_10px_14px_rgba(74,40,98,0.2)] sm:h-22 sm:w-22"
+                      className="h-14 w-14 object-contain drop-shadow-[0_8px_12px_rgba(74,40,98,0.18)] sm:h-18 sm:w-18"
                     />
                     <span
                       aria-hidden="true"
-                      className="animate-pulse-soft mb-6 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#F3C5D8] bg-white/95 shadow-sm"
+                      className="animate-pulse-soft mb-5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#F3C5D8] bg-white/95 shadow-sm"
                     >
-                      <Heart className="h-3.5 w-3.5 fill-[#E64D86] text-[#D94F83]" />
+                      <Heart className="h-3 w-3 fill-[#E64D86] text-[#D94F83]" />
                     </span>
                     <img
                       src={config.media.cutouts.pink.shy}
                       alt="Happy laughing pink mascot"
                       draggable={false}
-                      className="h-18 w-18 object-contain drop-shadow-[0_10px_14px_rgba(169,45,91,0.2)] sm:h-22 sm:w-22"
+                      className="h-14 w-14 object-contain drop-shadow-[0_8px_12px_rgba(169,45,91,0.18)] sm:h-18 sm:w-18"
                     />
                   </div>
                 </div>

@@ -28,6 +28,7 @@ import { AudioController, useBirthdayAudio } from './components/AudioController'
 import { Play, RotateCcw } from 'lucide-react';
 import { ConfettiCanvas } from './components/ConfettiCanvas';
 import { CustomizeDrawer } from './components/CustomizeDrawer';
+import { DateLockGate } from './components/DateLockGate';
 import { SceneManager } from './components/SceneManager';
 
 const DESTINATION_SCENES: SceneId[] = [
@@ -325,6 +326,7 @@ export default function App() {
   const [customizeAllowed] = useState<boolean>(() => isCustomizeAllowed());
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const [snowIntensity, setSnowIntensity] = useState<SnowIntensity>('soft');
+  const [isUnlocked, setIsUnlocked] = useState<boolean>(false);
 
   const [bestMemoryMoves, setBestMemoryMoves] = useState<number | null>(() =>
     loadNumber(BEST_MEMORY_KEY)
@@ -339,10 +341,9 @@ export default function App() {
   }>({ key: 0, variant: 'burst' });
 
   useEffect(() => {
-    const name = config.recipientName.trim() || 'Aadvika';
-    document.title = `For ${name} · 3rd January`;
+    document.title = config.siteTitle?.trim() || 'Special Surprise';
     document.body.dataset.scene = currentScene;
-  }, [config.recipientName, currentScene]);
+  }, [config.siteTitle, currentScene]);
 
   const handleNavigate = useCallback(
     (nextScene: SceneId) => {
@@ -482,6 +483,10 @@ export default function App() {
             onSave={handleSaveConfig}
             onClose={() => setCustomizeOpen(false)}
           />
+        ) : null}
+
+        {!isUnlocked ? (
+          <DateLockGate onUnlocked={() => setIsUnlocked(true)} />
         ) : null}
       </div>
     </AudioController>
