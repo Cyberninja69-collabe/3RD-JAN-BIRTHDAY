@@ -95,23 +95,24 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
 
   const handleBreakSeal = () => {
     if (stage !== 'sealed') return;
-    playSfx('pop');
+    playSfx('sealBreak');
     setStage('seal');
 
     timersRef.current.push(
       window.setTimeout(() => {
-        playSfx('whoosh');
+        playSfx('paperRustle');
         setStage('flap');
       }, 360)
     );
     timersRef.current.push(
       window.setTimeout(() => {
-        playSfx('chime');
+        playSfx('paperRustle');
         setStage('rising');
       }, 1000)
     );
     timersRef.current.push(
       window.setTimeout(() => {
+        playSfx('chime');
         setStage('unfolding');
       }, 1820)
     );

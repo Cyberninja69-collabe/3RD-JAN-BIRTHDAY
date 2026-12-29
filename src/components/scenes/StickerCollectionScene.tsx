@@ -329,7 +329,7 @@ export const StickerCollectionScene: React.FC<StickerCollectionSceneProps> = ({
       if (isFlipping || bookStage !== 'open') return;
       if (nextIdx < 0 || nextIdx >= totalPages || nextIdx === safeIndex) return;
 
-      playSfx('whoosh');
+      playSfx('pageTurn');
       setFlipState({ from: safeIndex, to: nextIdx, dir, active: false });
 
       window.requestAnimationFrame(() => {
@@ -389,7 +389,7 @@ export const StickerCollectionScene: React.FC<StickerCollectionSceneProps> = ({
       flipTimerRef.current = null;
     }
     setFlipState(null);
-    playSfx('whoosh');
+    playSfx('paperRustle');
     setBookStage('closing');
     coverTimerRef.current = window.setTimeout(() => {
       setBookStage('closed');

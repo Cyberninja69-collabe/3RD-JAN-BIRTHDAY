@@ -5,6 +5,7 @@ import { VideoBackground } from './VideoBackground';
 import { AmbientHeartsOverlay } from './AmbientHeartsOverlay';
 import { WinterSnowLayer } from './WinterSnowLayer';
 import { PeekingCompanions } from './PeekingCompanions';
+import { useBirthdayAudio } from './AudioController';
 import type { SnowIntensity } from '../utils/winterLogic';
 import { IntroScene } from './scenes/IntroScene';
 import { ChoiceScene } from './scenes/ChoiceScene';
@@ -49,11 +50,17 @@ export const SceneManager: React.FC<SceneManagerProps> = ({
   onTriggerConfetti,
   onReplay,
 }) => {
+  const { pulseMagicLoading } = useBirthdayAudio();
   const [transitionKey, setTransitionKey] = useState(0);
 
   useEffect(() => {
-    setTransitionKey((k) => k + 1);
-  }, [currentScene]);
+    setTransitionKey((k) => {
+      if (k > 0) {
+        pulseMagicLoading(850);
+      }
+      return k + 1;
+    });
+  }, [currentScene, pulseMagicLoading]);
 
   const showAmbientVideoBg =
     currentScene === 'intro' ||

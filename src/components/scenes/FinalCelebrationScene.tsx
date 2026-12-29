@@ -22,9 +22,10 @@ export const FinalCelebrationScene: React.FC<FinalCelebrationSceneProps> = ({
   onReturnToWorld,
   onGoToEnd,
 }) => {
-  const { playSfx } = useBirthdayAudio();
+  const { playSfx, getNearbyBeatAccent } = useBirthdayAudio();
   const [burstCount, setBurstCount] = useState(0);
   const fireworksRef = useRef<FireworksCanvasHandle | null>(null);
+  const lastAccentRef = useRef<number | null>(null);
 
   useEffect(() => {
     const w = typeof window !== 'undefined' ? window.innerWidth : 900;
@@ -38,6 +39,26 @@ export const FinalCelebrationScene: React.FC<FinalCelebrationSceneProps> = ({
       window.clearTimeout(t3);
     };
   }, []);
+
+  // Optional subtle beat-synced firework accent on real detected strong beats (never blocks taps!)
+  useEffect(() => {
+    let lastLaunchAt = 0;
+    const id = window.setInterval(() => {
+      const accent = getNearbyBeatAccent();
+      if (accent === null || accent === lastAccentRef.current) return;
+      const now = Date.now();
+      if (now - lastLaunchAt < 1800) return;
+      lastAccentRef.current = accent;
+      lastLaunchAt = now;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      fireworksRef.current?.launchAt(
+        w * (0.18 + Math.random() * 0.64),
+        h * (0.14 + Math.random() * 0.28)
+      );
+    }, 65);
+    return () => window.clearInterval(id);
+  }, [getNearbyBeatAccent]);
 
   const handleStageTap = (e: React.PointerEvent<HTMLElement>) => {
     const target = e.target as HTMLElement | null;

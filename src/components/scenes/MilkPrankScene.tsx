@@ -21,7 +21,7 @@ export const MilkPrankScene: React.FC<MilkPrankSceneProps> = ({
   onNextStop,
   onConfettiBurst,
 }) => {
-  const { playSfx } = useBirthdayAudio();
+  const { playSfx, triggerPrankDuck } = useBirthdayAudio();
   const [stage, setStage] = useState<'teaser' | 'shaking' | 'revealed'>('teaser');
   const [countdown, setCountdown] = useState(3);
   const [bottleWiggling, setBottleWiggling] = useState(false);
@@ -60,7 +60,8 @@ export const MilkPrankScene: React.FC<MilkPrankSceneProps> = ({
     );
     timersRef.current.push(
       window.setTimeout(() => {
-        playSfx('celebrate');
+        triggerPrankDuck();
+        playSfx('prankDuck');
         onConfettiBurst();
         setStage('revealed');
       }, 1260)

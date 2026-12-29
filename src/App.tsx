@@ -25,6 +25,7 @@ import {
   saveUnlockedStickers,
 } from './config/stickers';
 import { AudioController, useBirthdayAudio } from './components/AudioController';
+import { Play, RotateCcw } from 'lucide-react';
 import { ConfettiCanvas } from './components/ConfettiCanvas';
 import { CustomizeDrawer } from './components/CustomizeDrawer';
 import { SceneManager } from './components/SceneManager';
@@ -142,6 +143,10 @@ const TopBar: React.FC<TopBarProps> = ({
     musicEnabled,
     sfxEnabled,
     muted,
+    playbackBlocked,
+    trackEnded,
+    startMusicFromGesture,
+    replayTrack,
     toggleMusic,
     toggleSfx,
     toggleMute,
@@ -278,6 +283,32 @@ const TopBar: React.FC<TopBarProps> = ({
           </button>
         ) : null}
       </div>
+
+      {playbackBlocked && !muted ? (
+        <button
+          type="button"
+          data-audio-control="true"
+          data-testid="play-music-fallback"
+          onClick={startMusicFromGesture}
+          className="fixed bottom-4 left-1/2 z-40 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-[#D94F83] bg-[#FFFDF9]/96 px-5 py-2.5 text-xs font-bold text-[#A92D5B] shadow-[0_12px_28px_-10px_rgba(169,45,91,0.45)] backdrop-blur-xs hover:bg-[#FFF0F6]"
+        >
+          <Play className="h-3.5 w-3.5 fill-[#D94F83] text-[#D94F83]" />
+          <span>Play Music</span>
+        </button>
+      ) : null}
+
+      {trackEnded && musicEnabled && !muted && !playbackBlocked ? (
+        <button
+          type="button"
+          data-audio-control="true"
+          data-testid="replay-music-btn"
+          onClick={replayTrack}
+          className="fixed bottom-4 left-1/2 z-40 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-[#ECC9DC] bg-[#FFFDF9]/96 px-5 py-2.5 text-xs font-bold text-[#A92D5B] shadow-[0_12px_28px_-10px_rgba(169,45,91,0.35)] backdrop-blur-xs hover:border-[#D94F83]"
+        >
+          <RotateCcw className="h-3.5 w-3.5 text-[#D94F83]" />
+          <span>Replay Song</span>
+        </button>
+      ) : null}
     </header>
   );
 };
@@ -402,6 +433,7 @@ export default function App() {
 
   return (
     <AudioController
+      currentScene={currentScene}
       backgroundMusicUrl={config.media.audio.backgroundMusicUrl}
       celebrationSfxUrl={config.media.audio.celebrationSfxUrl}
     >

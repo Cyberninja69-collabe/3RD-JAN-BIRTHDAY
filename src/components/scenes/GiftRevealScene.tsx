@@ -59,7 +59,7 @@ export const GiftRevealScene: React.FC<GiftRevealSceneProps> = ({
     timersRef.current.push(
       window.setTimeout(() => {
         setStage('unwrapped');
-        playSfx('celebrate');
+        playSfx('giftSparkle');
         onConfettiBurst();
       }, 2100)
     );

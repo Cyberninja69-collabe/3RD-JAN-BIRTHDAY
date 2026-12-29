@@ -22,7 +22,7 @@ export const CakeRevealScene: React.FC<CakeRevealSceneProps> = ({
   onCelebrationBurst,
   onWishBurst,
 }) => {
-  const { playSfx, muted } = useBirthdayAudio();
+  const { playSfx } = useBirthdayAudio();
   const [stage, setStage] = useState<'ready' | 'playing' | 'revealed'>('ready');
   const [wishMade, setWishMade] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -44,11 +44,8 @@ export const CakeRevealScene: React.FC<CakeRevealSceneProps> = ({
     const el = videoRef.current;
     if (el) {
       el.currentTime = 0;
-      el.muted = muted;
-      void el.play().catch(() => {
-        el.muted = true;
-        void el.play().catch(() => {});
-      });
+      el.muted = true;
+      void el.play().catch(() => {});
     }
   };
 
@@ -59,7 +56,7 @@ export const CakeRevealScene: React.FC<CakeRevealSceneProps> = ({
       el.pause();
     }
     setStage('revealed');
-    playSfx('celebrate');
+    playSfx('cakeSparkle');
     onCelebrationBurst();
   };
 
@@ -67,11 +64,8 @@ export const CakeRevealScene: React.FC<CakeRevealSceneProps> = ({
     const prankEl = prankVideoRef.current;
     if (!prankEl) return;
     prankEl.currentTime = 0;
-    prankEl.muted = muted;
-    void prankEl.play().catch(() => {
-      prankEl.muted = true;
-      void prankEl.play().catch(() => {});
-    });
+    prankEl.muted = true;
+    void prankEl.play().catch(() => {});
   };
 
   const handleMakeWish = () => {
@@ -159,6 +153,7 @@ export const CakeRevealScene: React.FC<CakeRevealSceneProps> = ({
           <video
             ref={videoRef}
             src={config.media.cakeVideo}
+            muted
             playsInline
             preload="metadata"
             onEnded={handleVideoEnded}
@@ -229,7 +224,7 @@ export const CakeRevealScene: React.FC<CakeRevealSceneProps> = ({
               autoPlay
               controls
               preload="auto"
-              muted={muted}
+              muted
               aria-label="Cute cake throw prank animation where blue mascot throws cake, runs away, and shouts sorry while pink mascot chases"
               className="h-full w-full object-cover"
             />

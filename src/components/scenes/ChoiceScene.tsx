@@ -17,7 +17,7 @@ export const ChoiceScene: React.FC<ChoiceSceneProps> = ({
   onAccept,
   onConfettiBurst,
 }) => {
-  const { playSfx } = useBirthdayAudio();
+  const { playSfx, setAudioCue } = useBirthdayAudio();
   const [noCount, setNoCount] = useState(0);
   const [accepted, setAccepted] = useState(false);
   const [playingCarry, setPlayingCarry] = useState(false);
@@ -59,14 +59,20 @@ export const ChoiceScene: React.FC<ChoiceSceneProps> = ({
     carryVideoRef.current?.pause();
     setPlayingCarry(false);
     setAccepted(true);
-    playSfx('celebrate');
+    setAudioCue('yesCelebration');
+    playSfx('carryLand');
+    timersRef.current.push(
+      window.setTimeout(() => {
+        playSfx('celebrate');
+      }, 180)
+    );
     onConfettiBurst();
     // Hold the happy Blue + Pink celebration clearly on screen
     const id = window.setTimeout(() => {
       navigateNow();
     }, 2600);
     timersRef.current.push(id);
-  }, [clearTimers, navigateNow, onConfettiBurst, playSfx]);
+  }, [clearTimers, navigateNow, onConfettiBurst, playSfx, setAudioCue]);
 
   const startCarrySequence = useCallback(() => {
     if (playingCarry || finishedRef.current) return;
@@ -78,8 +84,20 @@ export const ChoiceScene: React.FC<ChoiceSceneProps> = ({
     }
 
     // Smooth sparkle crossfade straight into the muted carry sequence (ZERO water curtain)
+    setAudioCue('carry');
     playSfx('whoosh');
     setPlayingCarry(true);
+
+    timersRef.current.push(
+      window.setTimeout(() => {
+        playSfx('carryStep');
+      }, 750)
+    );
+    timersRef.current.push(
+      window.setTimeout(() => {
+        playSfx('carryStep');
+      }, 2200)
+    );
 
     timersRef.current.push(
       window.setTimeout(() => {
@@ -97,10 +115,11 @@ export const ChoiceScene: React.FC<ChoiceSceneProps> = ({
         finishCarryAndCelebrate();
       }, 10800)
     );
-  }, [finishCarryAndCelebrate, playSfx, playingCarry, prefersReducedMotion]);
+  }, [finishCarryAndCelebrate, playSfx, playingCarry, prefersReducedMotion, setAudioCue]);
 
   const handleNoClick = () => {
     if (accepted || playingCarry) return;
+    setAudioCue('notYet');
     playSfx('boop');
     const nextNo = noCount + 1;
     setNoCount(nextNo);
@@ -116,6 +135,7 @@ export const ChoiceScene: React.FC<ChoiceSceneProps> = ({
   const handleYesClick = () => {
     if (accepted || playingCarry) return;
     setAccepted(true);
+    setAudioCue('yesCelebration');
     playSfx('celebrate');
     onConfettiBurst();
     // Keep the happy celebration visible long enough to enjoy (3.6s)

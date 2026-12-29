@@ -3,6 +3,7 @@ import { ImagePlus, RotateCcw, Trash2, X } from 'lucide-react';
 import type { BirthdayConfig } from '../config/customization';
 import { DEFAULT_BIRTHDAY_CONFIG } from '../config/customization';
 import { ALL_STICKERS } from '../config/stickers';
+import { SoundtrackPreviewPanel } from './SoundtrackPreviewPanel';
 
 interface CustomizeDrawerProps {
   open: boolean;
@@ -81,6 +82,8 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
         </div>
 
         <form onSubmit={handleSubmit} className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
+          <SoundtrackPreviewPanel />
+
           <div>
             <label htmlFor="cfg-recipient" className="block text-sm font-medium text-[#261F33]">
               Recipient Name

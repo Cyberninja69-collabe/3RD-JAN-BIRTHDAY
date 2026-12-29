@@ -136,7 +136,7 @@ export const MemoryMatchScene: React.FC<MemoryMatchSceneProps> = ({
       return;
     }
 
-    playSfx('pop');
+    playSfx('cardFlip');
     const nextFlipped = [...flippedUids, card.uid];
     setFlippedUids(nextFlipped);
 
@@ -157,7 +157,7 @@ export const MemoryMatchScene: React.FC<MemoryMatchSceneProps> = ({
           onRecordBestMoves(nextMoves);
           onUnlockAllMemoryStickers();
         } else {
-          playSfx('chime');
+          playSfx('matchChime');
         }
       } else {
         setLocked(true);

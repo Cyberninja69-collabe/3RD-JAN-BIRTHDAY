@@ -18,7 +18,7 @@ const INTRO_EXPRESSION_CYCLE: MascotMood[] = [
 ];
 
 export const IntroScene: React.FC<IntroSceneProps> = ({ config, onStart }) => {
-  const { playSfx } = useBirthdayAudio();
+  const { playSfx, startMusicFromGesture } = useBirthdayAudio();
   const [stage, setStage] = useState(0);
   const [expressionIndex, setExpressionIndex] = useState(0);
 
@@ -125,6 +125,7 @@ export const IntroScene: React.FC<IntroSceneProps> = ({ config, onStart }) => {
         <button
           type="button"
           onClick={() => {
+            startMusicFromGesture();
             playSfx('chime');
             onStart();
           }}
