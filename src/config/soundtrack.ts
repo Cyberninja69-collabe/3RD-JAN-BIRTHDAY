@@ -1,7 +1,9 @@
-// Editable soundtrack configuration — generated from Phase 1 Love Dose analysis.
-// Adjust audioSrc, sceneVolumes, fadeDurations, loop settings, or beat markers anytime.
+// Editable soundtrack configuration — generated from Phir Aur Kya Chahiye analysis.
+// Opening 18.0s trimmed cleanly, Mid/Side EQ gently lowers lead vocals (-4.5 dB @ 1.9 kHz)
+// while lifting stereo instruments (+2.4 dB Side, +3.61 dB Side-Mid shift) with vocals clearly audible.
+// Loudness: -12.04 LUFS | True Peak: -1.99 dBTP | Phase Correlation: +0.348 (zero compression).
 // Original uploaded file remains untouched at:
-//   /public/assets/aistudio/Yo_Yo_Honey_Singh_-_Love_Dose_211ab18c.mp3
+//   /public/assets/aistudio/Phir_Aur_Kya_Chahiye_KoshalWorld.Com__75356bac.mp3
 
 export type AudioCueKey =
   | 'intro'
@@ -38,12 +40,12 @@ export interface SceneVolumeConfig {
 }
 
 export const SOUNDTRACK_CONFIG = {
-  title: 'Love Dose (Preview Master)',
-  /** Full-length preview rendered with linear -3.0 dB headroom trim & gentle 0.8s/1.5s fades */
-  audioSrc: '/assets/audio/birthday-soundtrack-preview.mp3',
+  title: 'Phir Aur Kya Chahiye',
+  /** Trimmed (18s intro cut) + instrumental-forward mix with 0.8s/2.0s fades */
+  audioSrc: '/assets/audio/phir-aur-kya-chahiye-master.mp3',
   /** Unmodified original upload retained as backup */
-  originalBackupSrc: '/assets/aistudio/Yo_Yo_Honey_Singh_-_Love_Dose_211ab18c.mp3',
-  durationSeconds: 224.496,
+  originalBackupSrc: '/assets/aistudio/Phir_Aur_Kya_Chahiye_KoshalWorld.Com__75356bac.mp3',
+  durationSeconds: 245.6,
 
   fadeDurations: {
     /** Smooth fade between scenes (~0.8s default) */
@@ -53,14 +55,14 @@ export const SOUNDTRACK_CONFIG = {
     /** Gentle opening fade in seconds */
     openingFadeSec: 0.8,
     /** Gentle ending fade in seconds */
-    endingFadeSec: 1.5,
+    endingFadeSec: 2.0,
   },
 
   playback: {
     /** Loop automatically after smooth ending fade */
     loopEnabled: true,
-    /** Recommended natural outro loop point after delay echoes fade past -51 dBFS */
-    loopPointSeconds: 219.5,
+    /** Natural outro loop point after reverb tail fades past -47 dBFS */
+    loopPointSeconds: 243.6,
     /** Initial master multiplier (visitor slider overrides this at runtime) */
     defaultMasterVolume: 1.0,
     /** Enable subtle optional visual pulse accents on nearby detected beats */
@@ -73,218 +75,163 @@ export const SOUNDTRACK_CONFIG = {
     prankDuckDurationMs: 2400,
   },
 
-  /** Scene-aware volume automation (0.0 – 1.0) — edit freely after listening */
+  /** Scene-aware volume automation (0.0 – 1.0) — tuned extra low for letter & book reading */
   sceneVolumes: {
-    intro:          { label: 'Landing & Opening Question', volume: 0.25, fadeMs: 800 },
-    notYet:         { label: 'Not Yet Reactions',          volume: 0.22, fadeMs: 650 },
-    carry:          { label: 'Blue-Pink Carry Animation',  volume: 0.14, fadeMs: 700 },
-    yesCelebration: { label: 'Yes Celebration',            volume: 0.30, fadeMs: 800 },
-    magicLoading:   { label: 'Magic Loading',              volume: 0.25, fadeMs: 750 },
-    letter:         { label: 'Letter Opening & Reading',   volume: 0.12, fadeMs: 900 },
-    memoryMatch:    { label: 'Memory Match',               volume: 0.20, fadeMs: 800 },
-    memoryBook:     { label: 'Memory Book',                volume: 0.12, fadeMs: 900 },
-    giftReveal:     { label: 'Gift Reveal',                volume: 0.25, fadeMs: 800 },
-    cakeReveal:     { label: 'Cake Reveal',                volume: 0.30, fadeMs: 800 },
-    milkPrank:      { label: 'Milk Prank',                 volume: 0.12, fadeMs: 450 },
-    grandFinale:    { label: 'Grand Finale',               volume: 0.38, fadeMs: 1000 },
-    world:          { label: 'Surprise Hub',               volume: 0.22, fadeMs: 800 },
-    end:            { label: 'Final Ending Note',          volume: 0.20, fadeMs: 900 },
+    intro:          { label: 'Landing & Opening Question', volume: 0.24, fadeMs: 800 },
+    notYet:         { label: 'Not Yet Reactions',          volume: 0.20, fadeMs: 650 },
+    carry:          { label: 'Blue-Pink Carry Animation',  volume: 0.13, fadeMs: 700 },
+    yesCelebration: { label: 'Yes Celebration',            volume: 0.28, fadeMs: 800 },
+    magicLoading:   { label: 'Magic Loading',              volume: 0.22, fadeMs: 750 },
+    letter:         { label: 'Letter Opening & Reading',   volume: 0.07, fadeMs: 950 },
+    memoryMatch:    { label: 'Memory Match',               volume: 0.18, fadeMs: 800 },
+    memoryBook:     { label: 'Memory Book',                volume: 0.09, fadeMs: 900 },
+    giftReveal:     { label: 'Gift Reveal',                volume: 0.24, fadeMs: 800 },
+    cakeReveal:     { label: 'Cake Reveal',                volume: 0.28, fadeMs: 800 },
+    milkPrank:      { label: 'Milk Prank',                 volume: 0.10, fadeMs: 450 },
+    grandFinale:    { label: 'Grand Finale',               volume: 0.36, fadeMs: 1000 },
+    world:          { label: 'Surprise Hub',               volume: 0.20, fadeMs: 800 },
+    end:            { label: 'Final Ending Note',          volume: 0.18, fadeMs: 900 },
   } satisfies Record<AudioCueKey, SceneVolumeConfig>,
 
   tempo: {
-    fullTimeBPM: 140.0,
-    halfTimeFeltBPM: 70.0,
-    dottedQuarterBounceBPM: 93.33,
-    anchorDownbeatSeconds: 27.744,
-    eightBarPhraseSeconds: 13.7143,
+    fullTimeBPM: 101.0,
+    halfTimeFeltBPM: 50.5,
+    dottedQuarterBounceBPM: 67.33,
+    anchorDownbeatSeconds: 2.901,
+    eightBarPhraseSeconds: 19.0099,
   },
 
-  /** 16 detected phrase boundaries & vocal sections */
+  /** 11 phrase boundaries & vocal/instrumental sections (shifted -18.0s from original) */
   sections: [
   {
-    "id": "intro_pad",
-    "label": "Intro Synth Pad & Opening Vocal",
+    "id": "pickup_intro",
+    "label": "Vocal Pickup Into Beat Drop",
     "start": 0.0,
-    "end": 13.65,
+    "end": 3.4,
     "boundarySource": "detected",
     "vocal": true,
     "energy": "soft",
-    "avgDb": -24.2,
+    "avgDb": -20.8,
     "suggestedCue": "Landing & Opening Question"
   },
   {
-    "id": "soft_chorus",
-    "label": "Chorus Intro (Light Pulse)",
-    "start": 13.65,
-    "end": 27.75,
-    "boundarySource": "detected",
-    "vocal": true,
-    "energy": "build",
-    "avgDb": -13.4,
-    "suggestedCue": "Not Yet Reactions / Choice"
-  },
-  {
-    "id": "drop_1",
-    "label": "Chorus Drop 1 (Patla Ja Lakk)",
-    "start": 27.75,
-    "end": 48.2,
-    "boundarySource": "detected",
-    "vocal": true,
-    "energy": "high",
-    "avgDb": -8.6,
-    "suggestedCue": "Yes Celebration / Carry Intro"
-  },
-  {
-    "id": "hook_break",
-    "label": "Pre-Chorus Break (Tu Aaja Mere Close)",
-    "start": 48.2,
-    "end": 61.95,
-    "boundarySource": "detected",
+    "id": "chorus_1",
+    "label": "Chorus 1 (Tu Hai Toh Mujhe)",
+    "start": 3.4,
+    "end": 23.0,
+    "boundarySource": "estimated",
     "vocal": true,
     "energy": "medium",
     "avgDb": -14.4,
+    "suggestedCue": "Not Yet Reactions / Choice"
+  },
+  {
+    "id": "prechorus_1",
+    "label": "Pre-Chorus (Sun Haaniye)",
+    "start": 23.0,
+    "end": 42.0,
+    "boundarySource": "estimated",
+    "vocal": true,
+    "energy": "build",
+    "avgDb": -14.0,
+    "suggestedCue": "Yes Celebration"
+  },
+  {
+    "id": "chorus_2",
+    "label": "Chorus 2 (Phir Aur Kya Chahiye)",
+    "start": 42.0,
+    "end": 62.0,
+    "boundarySource": "estimated",
+    "vocal": true,
+    "energy": "high",
+    "avgDb": -14.1,
     "suggestedCue": "Magic Loading / Smooth Transition"
   },
   {
-    "id": "drop_2",
-    "label": "Chorus Drop 2 (Love Dose Hook)",
-    "start": 61.95,
-    "end": 75.6,
-    "boundarySource": "detected",
-    "vocal": true,
-    "energy": "high",
-    "avgDb": -8.6,
-    "suggestedCue": "Party Energy Peak"
-  },
-  {
-    "id": "verse_1_rap",
-    "label": "Verse 1 Rap (Ye Chand Sa Roshan Chehra)",
-    "start": 75.6,
-    "end": 89.45,
-    "boundarySource": "detected",
+    "id": "tu_hi_re_1",
+    "label": "Refrain (Tu Hi Re, Ni Heeriye)",
+    "start": 62.0,
+    "end": 91.0,
+    "boundarySource": "estimated",
     "vocal": true,
     "energy": "medium",
-    "avgDb": -18.0,
-    "suggestedCue": "Letter Opening & Reading (keep low)"
+    "avgDb": -12.9,
+    "suggestedCue": "Letter Opening & Reading (extra low)"
   },
   {
-    "id": "verse_1b_drop",
-    "label": "Verse 1b Drop (Chashme Ko Hata Lo)",
-    "start": 89.45,
-    "end": 103.15,
-    "boundarySource": "detected",
-    "vocal": true,
-    "energy": "high",
-    "avgDb": -8.6,
-    "suggestedCue": "Memory Match Active Groove"
+    "id": "flute_interlude",
+    "label": "Flute & Instrumental Interlude",
+    "start": 91.0,
+    "end": 109.0,
+    "boundarySource": "estimated",
+    "vocal": false,
+    "energy": "soft",
+    "avgDb": -14.2,
+    "suggestedCue": "Memory Match / Memory Book"
   },
   {
-    "id": "bridge_break",
-    "label": "Bridge Break (Aankhon Se Hataya Chashma)",
-    "start": 103.15,
-    "end": 116.85,
-    "boundarySource": "detected",
+    "id": "verse_2",
+    "label": "Verse 2 (Jab Tak Teri Neend)",
+    "start": 109.0,
+    "end": 144.0,
+    "boundarySource": "estimated",
     "vocal": true,
-    "energy": "medium",
-    "avgDb": -17.5,
+    "energy": "build",
+    "avgDb": -15.1,
     "suggestedCue": "Memory Book Quiet Reading"
   },
   {
-    "id": "bridge_drop",
-    "label": "Verse 2 Drop (Hello Uncle Namaste)",
-    "start": 116.85,
-    "end": 130.55,
-    "boundarySource": "detected",
+    "id": "prechorus_2",
+    "label": "Pre-Chorus 2 (Sun Haaniye)",
+    "start": 144.0,
+    "end": 162.0,
+    "boundarySource": "estimated",
     "vocal": true,
     "energy": "high",
-    "avgDb": -8.6,
+    "avgDb": -14.0,
     "suggestedCue": "Gift Reveal Energy"
   },
   {
-    "id": "verse_2_break",
-    "label": "Verse 2 Breakdown (Hai Ghar, Hai Paisa, Hai Gaadi)",
-    "start": 130.55,
-    "end": 144.1,
-    "boundarySource": "detected",
-    "vocal": true,
-    "energy": "medium",
-    "avgDb": -15.5,
-    "suggestedCue": "Milk Prank Duck / Punchline Space"
-  },
-  {
-    "id": "verse_2_drop",
-    "label": "Chorus Drop 3 (Full Beat)",
-    "start": 144.1,
-    "end": 158.5,
-    "boundarySource": "detected",
+    "id": "chorus_3",
+    "label": "Chorus 3 (Full Instrumental Bloom)",
+    "start": 162.0,
+    "end": 182.0,
+    "boundarySource": "estimated",
     "vocal": true,
     "energy": "high",
-    "avgDb": -8.8,
+    "avgDb": -14.0,
     "suggestedCue": "Cake Reveal"
   },
   {
-    "id": "chorus_3_break",
-    "label": "Chorus Breakdown",
-    "start": 158.5,
-    "end": 171.75,
-    "boundarySource": "detected",
+    "id": "tu_hi_re_2",
+    "label": "Refrain 2 (Tu Hi Re)",
+    "start": 182.0,
+    "end": 210.0,
+    "boundarySource": "estimated",
     "vocal": true,
     "energy": "medium",
-    "avgDb": -14.5,
-    "suggestedCue": "Final Transition"
+    "avgDb": -12.9,
+    "suggestedCue": "Milk Prank / Transition"
   },
   {
-    "id": "synth_drop",
-    "label": "Synth Drop 1 (Yo Yo Honey Singh!)",
-    "start": 171.75,
-    "end": 185.95,
-    "boundarySource": "detected",
-    "vocal": true,
-    "energy": "high",
-    "avgDb": -8.8,
-    "suggestedCue": "Grand Finale Fireworks"
-  },
-  {
-    "id": "tag_break",
-    "label": "Tag Breakdown",
-    "start": 185.95,
-    "end": 199.15,
-    "boundarySource": "detected",
-    "vocal": true,
-    "energy": "medium",
-    "avgDb": -16.7,
-    "suggestedCue": "Ending Note Pause"
-  },
-  {
-    "id": "final_drop",
-    "label": "Final Synth Drop",
-    "start": 199.15,
-    "end": 212.9,
-    "boundarySource": "detected",
-    "vocal": true,
-    "energy": "high",
-    "avgDb": -8.6,
-    "suggestedCue": "Replay Celebration Peak"
-  },
-  {
-    "id": "outro_echo",
-    "label": "Outro Delay Echo Tail",
-    "start": 212.9,
-    "end": 224.496,
+    "id": "outro_layers",
+    "label": "Outro Layered Vocals & Fade",
+    "start": 210.0,
+    "end": 245.6,
     "boundarySource": "detected",
     "vocal": true,
     "energy": "fade",
-    "avgDb": -30.9,
-    "suggestedCue": "Natural Outro Fade / Loop Point (~219.5s)"
+    "avgDb": -14.0,
+    "suggestedCue": "Grand Finale / Natural Loop (~243.6s)"
   }
 ] as SoundtrackSection[],
 
-  /** High-confidence DETECTED beat accents (confidence >= 0.45, source: "detected") */
-  accentBeatMarkersSec: [16.608, 18.72, 21.696, 23.456, 25.168, 25.584, 27.744, 31.168, 32.448, 34.592, 35.888, 37.168, 38.032, 39.312, 41.456, 42.736, 44.032, 44.88, 46.16, 49.184, 56.016, 62.032, 63.312, 65.456, 66.736, 68.88, 71.456, 72.32, 73.6, 73.968, 76.624, 83.472, 87.76, 88.544, 89.024, 89.456, 90.72, 92.032, 92.88, 94.16, 96.304, 97.6, 98.88, 99.312, 99.744, 101.024, 103.632, 104.016, 104.448, 104.864, 105.328, 106.16, 106.576, 110.032, 110.448, 110.848, 111.312, 111.76, 112.176, 113.888, 114.304, 114.736, 115.184, 115.6, 116.88, 118.176, 119.456, 119.888, 120.32, 121.6, 123.744, 125.024, 126.32, 126.736, 127.168, 128.448, 131.024, 131.44, 131.872, 132.736, 133.584, 134.048, 137.024, 137.872, 138.304, 138.736, 139.136, 139.584, 140.448, 143.024, 143.872, 144.304, 145.6, 146.88, 147.744, 149.024, 149.392, 151.168, 153.744, 154.592, 155.872, 162.336, 162.736, 169.6, 171.744, 173.024, 174.32, 174.736, 175.168, 176.448, 178.592, 179.888, 181.168, 181.6, 182.032, 183.312, 185.456, 187.184, 190.16, 197.024, 199.168, 200.448, 201.744, 202.176, 202.592, 203.888, 206.032, 207.312, 209.024, 209.456, 210.736],
+  /** High-confidence DETECTED beat accents (170 markers, source: "detected") */
+  accentBeatMarkersSec: [4.759, 5.198, 5.927, 6.435, 6.984, 8.201, 9.389, 9.967, 10.586, 12.482, 13.05, 14.188, 14.776, 19.496, 20.194, 22.569, 23.766, 24.963, 33.713, 35.0, 36.168, 38.483, 40.378, 42.723, 43.272, 43.87, 45.058, 45.666, 46.265, 47.462, 48.091, 48.669, 49.298, 49.867, 50.465, 51.064, 52.271, 52.86, 53.468, 53.917, 54.666, 58.727, 59.315, 62.368, 63.496, 66.399, 68.165, 68.784, 70.58, 71.168, 71.767, 72.964, 73.563, 75.369, 75.967, 76.566, 77.773, 78.372, 80.168, 80.766, 81.365, 82.562, 83.171, 91.392, 93.817, 96.112, 97.868, 98.466, 99.065, 100.262, 100.871, 101.469, 102.667, 103.265, 103.864, 105.061, 105.67, 106.259, 107.466, 109.87, 119.907, 125.924, 126.512, 127.051, 128.179, 128.767, 129.366, 130.573, 131.172, 132.968, 133.566, 134.165, 135.372, 135.971, 137.767, 138.376, 140.171, 140.77, 141.379, 142.566, 143.165, 144.961, 145.559, 156.105, 157.871, 159.727, 162.72, 163.269, 163.868, 164.526, 165.065, 165.663, 166.262, 167.469, 168.068, 168.667, 169.864, 170.463, 171.071, 172.268, 172.867, 173.466, 174.663, 175.262, 183.493, 187.115, 188.172, 188.821, 190.587, 191.166, 191.764, 192.971, 193.57, 195.366, 195.965, 196.563, 197.771, 198.369, 200.165, 200.764, 201.362, 202.58, 203.178, 204.964, 209.015, 211.36, 216.209, 217.875, 218.463, 219.072, 220.269, 220.868, 221.467, 222.664, 223.283, 223.861, 225.068, 225.667, 226.266, 227.463, 228.062, 228.67, 229.868, 230.466, 231.065, 232.272, 232.871, 233.469, 233.908, 234.667],
 
-  /** All 269 DETECTED onset-aligned beat markers (source: "detected") */
-  detectedBeatMarkersSec: [13.2, 13.568, 14.032, 14.448, 14.88, 15.76, 16.608, 17.472, 17.872, 18.304, 18.72, 19.184, 20.848, 21.696, 22.16, 23.456, 24.336, 24.736, 25.168, 25.584, 26.048, 26.832, 27.312, 27.744, 28.128, 29.024, 30.32, 30.736, 31.168, 32.448, 32.864, 34.592, 35.888, 36.336, 37.168, 37.6, 38.032, 38.416, 39.312, 39.68, 40.688, 41.456, 42.736, 44.032, 44.464, 44.88, 45.264, 46.16, 46.528, 48.32, 49.184, 50.048, 50.896, 51.36, 51.76, 52.624, 53.456, 54.4, 55.216, 56.016, 56.896, 58.208, 58.624, 59.456, 60.736, 61.168, 61.632, 62.032, 62.416, 63.312, 64.608, 65.008, 65.456, 65.84, 66.736, 67.152, 68.112, 68.88, 69.264, 70.176, 70.528, 71.456, 71.888, 72.32, 72.704, 73.6, 73.968, 76.624, 77.472, 78.368, 79.184, 79.616, 79.984, 81.344, 81.76, 82.56, 83.472, 84.4, 85.152, 86.928, 87.76, 88.544, 89.024, 89.456, 90.72, 92.032, 92.464, 92.88, 94.16, 96.304, 97.6, 97.968, 98.88, 99.312, 99.744, 101.024, 103.632, 104.016, 104.448, 104.864, 105.328, 106.16, 106.576, 107.024, 107.456, 107.872, 108.32, 109.104, 109.6, 110.032, 110.448, 110.848, 111.312, 111.76, 112.176, 113.024, 113.44, 113.888, 114.304, 114.736, 115.184, 115.6, 116.48, 116.88, 118.176, 118.528, 119.456, 119.888, 120.32, 121.6, 121.968, 123.744, 125.024, 126.32, 126.736, 127.168, 127.568, 128.448, 128.864, 130.592, 131.024, 131.44, 131.872, 132.304, 132.736, 133.168, 133.584, 134.048, 134.432, 135.312, 136.16, 136.56, 137.024, 137.472, 137.872, 138.304, 138.736, 139.136, 139.584, 140.448, 140.864, 141.296, 142.16, 142.608, 143.024, 143.872, 144.304, 145.6, 146.048, 146.88, 147.312, 147.744, 148.128, 149.024, 149.392, 150.4, 151.168, 151.568, 152.448, 153.744, 154.176, 154.592, 154.992, 155.872, 156.256, 158.48, 159.312, 159.76, 161.024, 161.472, 161.936, 162.336, 162.736, 163.184, 164.064, 164.448, 166.688, 168.784, 169.184, 169.6, 170.048, 170.832, 171.312, 171.744, 172.16, 173.024, 174.32, 174.736, 175.168, 176.448, 178.592, 179.008, 179.888, 181.168, 181.6, 182.032, 182.448, 183.312, 183.68, 185.456, 186.736, 187.184, 188.448, 188.88, 190.16, 190.624, 191.472, 191.872, 194.112, 195.312, 196.24, 197.024, 197.472, 198.736, 199.168, 200.448, 201.744, 202.176, 202.592, 203.008, 203.888, 206.032, 206.448, 207.312, 208.608, 209.024, 209.456, 209.824, 210.736],
+  /** All 405 DETECTED onset-aligned beat markers (source: "detected") */
+  detectedBeatMarkersSec: [1.167, 1.736, 2.335, 2.863, 3.422, 4.011, 4.759, 5.198, 5.927, 6.435, 6.984, 7.722, 8.201, 8.78, 9.389, 9.967, 10.586, 11.145, 11.803, 12.482, 13.05, 13.619, 14.188, 14.776, 15.455, 15.964, 16.592, 17.221, 17.8, 18.408, 18.977, 19.496, 20.194, 20.793, 21.391, 21.83, 22.569, 23.127, 23.766, 24.225, 24.963, 25.442, 26.121, 26.669, 27.298, 27.857, 28.455, 29.024, 29.553, 30.291, 30.79, 31.429, 31.947, 32.526, 33.115, 33.713, 34.372, 35.0, 35.589, 36.168, 36.816, 37.275, 37.874, 38.483, 39.191, 39.8, 40.378, 40.877, 41.556, 42.074, 42.723, 43.272, 43.87, 44.489, 45.058, 45.666, 46.265, 46.804, 47.462, 48.091, 48.669, 49.298, 49.867, 50.465, 51.064, 51.693, 52.271, 52.86, 53.468, 53.917, 54.666, 55.135, 55.713, 56.402, 56.941, 57.589, 58.108, 58.727, 59.315, 59.884, 60.463, 61.081, 61.71, 62.368, 62.857, 63.496, 64.124, 64.633, 65.312, 65.79, 66.399, 67.088, 67.676, 68.165, 68.784, 69.382, 70.101, 70.58, 71.168, 71.767, 72.395, 72.964, 73.563, 74.231, 74.78, 75.369, 75.967, 76.566, 77.175, 77.773, 78.372, 78.98, 79.589, 80.168, 80.766, 81.365, 81.984, 82.562, 83.171, 83.64, 84.219, 84.957, 85.506, 86.124, 86.613, 87.192, 87.8, 88.399, 88.998, 89.676, 90.245, 90.764, 91.392, 92.061, 92.6, 93.188, 93.817, 94.346, 94.974, 95.633, 96.112, 96.7, 97.329, 97.868, 98.466, 99.065, 99.813, 100.262, 100.871, 101.469, 102.128, 102.667, 103.265, 103.864, 104.502, 105.061, 105.67, 106.259, 106.847, 107.466, 108.084, 108.563, 109.232, 109.87, 110.489, 111.028, 111.676, 112.255, 112.844, 113.362, 114.001, 114.54, 115.118, 115.817, 116.445, 116.974, 117.543, 118.191, 118.74, 119.369, 119.907, 120.596, 121.075, 121.683, 122.232, 122.931, 123.499, 124.766, 125.245, 125.924, 126.512, 127.051, 127.58, 128.179, 128.767, 129.366, 129.985, 130.573, 131.172, 131.771, 132.399, 132.968, 133.566, 134.165, 134.784, 135.372, 135.971, 136.6, 137.218, 137.767, 138.376, 138.984, 139.503, 140.171, 140.77, 141.379, 141.858, 142.566, 143.165, 143.733, 144.222, 144.961, 145.559, 146.128, 146.647, 147.176, 147.894, 148.373, 149.021, 149.64, 150.259, 150.747, 151.406, 151.955, 152.543, 153.282, 153.711, 154.449, 154.978, 155.566, 156.105, 156.714, 157.283, 157.871, 158.51, 159.148, 159.727, 160.306, 160.924, 161.593, 162.181, 162.72, 163.269, 163.868, 164.526, 165.065, 165.663, 166.262, 166.811, 167.469, 168.068, 168.667, 169.185, 169.864, 170.463, 171.071, 171.58, 172.268, 172.867, 173.466, 174.034, 174.663, 175.262, 175.711, 176.359, 176.938, 177.527, 178.085, 178.794, 179.382, 179.861, 180.51, 181.178, 181.717, 182.346, 182.954, 183.493, 184.102, 184.61, 185.339, 185.798, 186.386, 187.115, 187.673, 188.172, 188.821, 189.42, 189.978, 190.587, 191.166, 191.764, 192.373, 192.971, 193.57, 194.199, 194.757, 195.366, 195.965, 196.563, 197.102, 197.771, 198.369, 198.968, 199.537, 200.165, 200.764, 201.362, 201.881, 202.58, 203.178, 203.677, 204.206, 204.964, 205.473, 206.141, 206.69, 207.289, 207.917, 208.516, 209.015, 209.713, 210.292, 210.771, 211.36, 212.078, 212.637, 213.126, 213.824, 214.323, 214.951, 215.63, 216.209, 216.767, 217.366, 217.875, 218.463, 219.072, 219.691, 220.269, 220.868, 221.467, 222.165, 222.664, 223.283, 223.861, 224.48, 225.068, 225.667, 226.266, 226.924, 227.463, 228.062, 228.67, 229.189, 229.868, 230.466, 231.065, 231.693, 232.272, 232.871, 233.469, 233.908, 234.667, 235.126, 235.854, 236.383, 237.031, 237.54, 238.179, 238.698, 239.296, 239.865, 240.563, 241.162, 241.651],
 
-  /** 230 ESTIMATED grid markers for intro/breakdown spots without strong percussion (source: "estimated") */
-  estimatedBeatMarkersSec: [0.315, 0.744, 1.173, 1.601, 2.03, 2.458, 2.887, 3.315, 3.744, 4.173, 4.601, 5.03, 5.458, 5.887, 6.315, 6.744, 7.173, 7.601, 8.03, 8.458, 8.887, 9.315, 9.744, 10.173, 10.601, 11.03, 11.458, 11.887, 12.315, 12.744, 15.315, 16.173, 17.03, 19.601, 20.03, 20.458, 21.315, 22.601, 23.03, 23.887, 26.458, 28.601, 29.458, 29.887, 31.601, 32.03, 33.315, 33.744, 34.173, 35.03, 35.458, 36.744, 38.887, 40.173, 41.03, 41.887, 42.315, 43.173, 43.601, 45.744, 47.03, 47.458, 47.887, 48.744, 49.601, 50.458, 52.173, 53.03, 53.887, 54.744, 55.601, 56.458, 57.315, 57.744, 59.03, 59.887, 60.315, 62.887, 63.744, 64.173, 66.315, 67.601, 68.458, 69.744, 71.03, 73.173, 74.458, 74.887, 75.315, 75.744, 76.173, 77.03, 77.887, 78.744, 80.458, 80.887, 82.173, 83.03, 83.887, 84.744, 85.601, 86.03, 86.458, 87.315, 88.173, 89.887, 90.315, 91.173, 91.601, 93.315, 93.744, 94.601, 95.03, 95.458, 95.887, 96.744, 97.173, 98.458, 100.173, 100.601, 101.458, 101.887, 102.315, 102.744, 103.173, 105.744, 108.744, 112.601, 116.03, 117.315, 117.744, 119.03, 120.744, 121.173, 122.458, 122.887, 123.315, 124.173, 124.601, 125.458, 125.887, 128.03, 129.315, 129.744, 130.173, 134.887, 135.744, 140.03, 141.744, 143.458, 144.744, 145.173, 146.458, 148.601, 149.887, 150.744, 152.03, 152.887, 153.315, 155.458, 156.744, 157.173, 157.601, 158.03, 158.887, 160.173, 160.601, 163.601, 164.887, 165.315, 165.744, 166.173, 167.03, 167.458, 167.887, 168.315, 170.458, 172.601, 173.458, 173.887, 175.601, 176.03, 176.887, 177.315, 177.744, 178.173, 179.458, 180.315, 180.744, 182.887, 184.173, 184.601, 185.03, 185.887, 186.315, 187.601, 188.03, 189.315, 189.744, 191.03, 192.315, 192.744, 193.173, 193.601, 194.458, 194.887, 195.744, 196.601, 197.887, 198.315, 199.601, 200.03, 200.887, 201.315, 203.458, 204.315, 204.744, 205.173, 205.601, 206.887, 207.744, 208.173, 210.315, 211.173, 211.601, 212.03, 212.458, 212.887, 213.315, 213.744],
+  /** 5 ESTIMATED grid markers where percussion is soft (source: "estimated") */
+  estimatedBeatMarkersSec: [0.525, 124.089, 242.307, 242.901, 243.495],
 };
