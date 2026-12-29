@@ -161,7 +161,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
         kind: 'blue',
         imgSrc: config.media.cutouts.blue.shocked,
         imgAlt: 'Surprised blue mascot',
-        comment: 'Whoa! Chanda Mama mein daag wali line solid thi 😂✨',
+        comment: 'Whoa! Bhagwan ko daantne wali line solid thi 😂✨',
       };
     }
     if (idx === 2) {
@@ -192,44 +192,41 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
       );
     }
 
-    // Highlight "AAV-MAN!" and attach the cropped BATMAN VS AAV-MAN sticker cleanly
-    if (text.includes('AAV-MAN!')) {
-      const [before, after] = text.split('AAV-MAN!');
+    // Highlight "AAV-MAN" bigger in color + "??" and attach a compact cropped BATMAN VS AAV-MAN sticker
+    if (text.includes('AAV-MAN')) {
       return (
-        <>
-          <p>
-            {before}
-            <strong className="font-bold text-[#B82E63]">AAV-MAN!</strong>
-            {after}
+        <div className="my-1 flex flex-col items-center text-center">
+          <p className="text-[13px] font-medium text-[#3E2431] sm:text-[14.5px]">
+            Waise{' '}
+            <strong className="font-display text-lg font-extrabold tracking-wide text-[#B82E63] sm:text-xl">
+              AAV-MAN
+            </strong>{' '}
+            naam kaisa lag raha hai
+            <strong className="ml-0.5 text-base font-extrabold text-[#C8325D] sm:text-lg">
+              ??
+            </strong>
           </p>
           <div
             data-testid="batman-vs-aavman-card"
-            className="mx-auto mt-3.5 flex w-full max-w-[300px] flex-col items-center rounded-2xl border border-[#E7C699] bg-gradient-to-b from-[#FFF9FB] to-[#FFF4E8] px-3.5 py-3 text-center shadow-[0_10px_22px_-14px_rgba(120,44,72,0.3)] sm:max-w-[340px]"
+            className="mx-auto mt-2 flex w-full max-w-[235px] flex-col items-center rounded-2xl border border-[#E7C699] bg-gradient-to-b from-[#FFF9FB] to-[#FFF4E8] px-3 py-2 text-center shadow-[0_8px_18px_-12px_rgba(120,44,72,0.28)] sm:max-w-[270px]"
           >
-            <p className="font-display text-sm font-bold tracking-wide text-[#3A1B2A] sm:text-base">
-              BATMAN <span className="text-[#C8325D]">VS</span>{' '}
-              <span className="text-[#B82E63]">AAV-MAN</span>
-            </p>
-            <p className="text-[11px] font-medium italic text-[#8A5169]">
-              (Naman + {config.recipientName})
-            </p>
             <img
               src="/assets/custom/batman_vs_aavman.png"
               alt="Batman vs Aav-Man sticker"
               draggable={false}
-              className="mt-2 h-auto w-[210px] object-contain drop-shadow-[0_10px_14px_rgba(58,27,42,0.18)] sm:w-[260px]"
+              className="h-auto w-[142px] object-contain drop-shadow-[0_8px_12px_rgba(58,27,42,0.16)] sm:w-[172px]"
             />
-            <p className="mt-2 text-[12px] leading-snug text-[#4B2B39] sm:text-[13px]">
-              Kaisa laga? Naam toh kaafi achha hai, bas zyada seriously mat le lena! 😂
+            <p className="mt-1 text-[10.5px] font-medium italic text-[#8A5169]">
+              (Naman + {config.recipientName}) · Zyada seriously mat lena! 😂
             </p>
           </div>
-        </>
+        </div>
       );
     }
 
     if (text === 'Well, back on the topic!') {
       return (
-        <p className="font-display text-center text-sm font-semibold italic text-[#9E2B57] sm:text-[15px]">
+        <p className="font-display text-center text-xs font-semibold italic text-[#9E2B57] sm:text-sm">
           Well, back on the topic!
         </p>
       );
@@ -246,14 +243,24 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
       );
     }
 
-    if (text.includes('THANK YOU')) {
-      const [before, after] = text.split('THANK YOU');
+    if (text.includes('1. Tumhari aankhon ka map')) {
+      const idx1 = text.indexOf('1. Tumhari aankhon ka map');
+      const idx2 = text.indexOf('2. Rent!');
+      const intro = text.slice(0, idx1).trim();
+      const item1 = text.slice(idx1, idx2).trim();
+      const item2 = text.slice(idx2).trim();
       return (
-        <p>
-          {before}
-          <strong className="font-bold text-[#B66A17]">THANK YOU</strong>
-          {after}
-        </p>
+        <div>
+          <p>{intro}</p>
+          <ul className="mt-1.5 space-y-1 rounded-xl border border-[#ECD3BE] bg-[#FFF8F2] px-3 py-2 text-[12px] leading-[1.52] text-[#452435] sm:text-[13.5px]">
+            <li>
+              <strong className="text-[#8E1F4D]">1.</strong> {item1.replace(/^1\.\s*/, '')}
+            </li>
+            <li>
+              <strong className="text-[#8E1F4D]">2.</strong> {item2.replace(/^2\.\s*/, '')}
+            </li>
+          </ul>
+        </div>
       );
     }
 
@@ -609,7 +616,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
               className="pointer-events-none absolute -inset-1 rotate-[1.1deg] rounded-[2rem] border border-[#DEC08D]/85 bg-[#FAF0E1] shadow-md"
             />
 
-            <article className="letter-card-3d stationery-ivory relative overflow-hidden rounded-[1.85rem] border-2 border-[#D4A466] px-5 py-7 shadow-[0_38px_78px_-22px_rgba(92,28,55,0.42)] sm:px-10 sm:py-10">
+            <article className="letter-card-3d stationery-ivory relative overflow-hidden rounded-[1.85rem] border-2 border-[#D4A466] px-4 py-5 shadow-[0_38px_78px_-22px_rgba(92,28,55,0.42)] sm:px-8 sm:py-7">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-2.5 bg-gradient-to-r from-[#8E244C] via-[#D8A559] to-[#8E244C]"
@@ -620,7 +627,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
               <span aria-hidden="true" className="pointer-events-none absolute bottom-4 left-4 h-6 w-6 border-b-2 border-l-2 border-[#D4A466]/75" />
               <span aria-hidden="true" className="pointer-events-none absolute bottom-4 right-4 h-6 w-6 border-b-2 border-r-2 border-[#D4A466]/75" />
 
-              <div className="mb-6 flex flex-col items-center">
+              <div className="mb-4 flex flex-col items-center">
                 <div className="flex w-full items-center justify-center gap-3 sm:gap-5">
                   <span aria-hidden="true" className="h-px flex-1 max-w-[90px] bg-gradient-to-r from-transparent to-[#D9B174]" />
                   <div className="relative h-22 w-22 shrink-0 overflow-hidden rounded-full border-2 border-[#DFB672] bg-gradient-to-b from-[#FFF8FB] to-[#FCE4EE] p-1 shadow-[0_14px_26px_-10px_rgba(140,42,80,0.34)] ring-4 ring-[#F8E9D0]/65 sm:h-26 sm:w-26">
@@ -649,7 +656,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                 </div>
               </div>
 
-              <div className="space-y-4 text-[13.5px] leading-[1.68] text-[#3E2431] sm:text-[15px] sm:leading-[1.72]">
+              <div className="space-y-2.5 text-[12.5px] leading-[1.58] text-[#3E2431] sm:space-y-3 sm:text-[14px] sm:leading-[1.64]">
                 {config.letter.paragraphs.map((para, idx) => {
                   const visible = revealedCount > idx;
                   const companion = getCompanionForParagraph(idx);
@@ -668,17 +675,17 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                       }`}
                     >
                       {isLastPara ? (
-                        <p className="font-display mb-3 text-center text-lg font-bold text-[#B82E63] sm:text-xl">
+                        <p className="font-display mb-2 text-center text-base font-bold text-[#B82E63] sm:text-lg">
                           {formatTemplateText(config.letter.closing, config.recipientName)}
                         </p>
                       ) : null}
                       {renderStyledParagraph(para, idx)}
 
-                      {/* Alternating Scroll Companion: slightly smaller crisp PNG cutouts gliding from Right (pink) / Left (blue) */}
+                      {/* Compact Alternating Scroll Companion */}
                       {companion ? (
                         <div
                           data-testid={`letter-companion-${companion.kind}-${idx}`}
-                          className={`mt-2.5 flex items-center gap-2 transition-all duration-700 ease-out sm:gap-3 ${
+                          className={`mt-1.5 flex items-center gap-1.5 transition-all duration-700 ease-out sm:gap-2.5 ${
                             companion.side === 'right' ? 'justify-end' : 'justify-start'
                           } ${
                             companionActive
@@ -694,22 +701,22 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                                 src={companion.imgSrc}
                                 alt={companion.imgAlt}
                                 draggable={false}
-                                className="animate-float-gentle h-16 w-16 shrink-0 object-contain drop-shadow-[0_10px_14px_rgba(74,40,98,0.2)] sm:h-20 sm:w-20"
+                                className="animate-float-gentle h-13 w-13 shrink-0 object-contain drop-shadow-[0_8px_12px_rgba(74,40,98,0.18)] sm:h-16 sm:w-16"
                               />
-                              <div className="bubble-3d relative max-w-[185px] rounded-2xl border border-[#DFB98A] bg-white/98 px-3 py-2 text-left text-[11px] font-bold leading-snug text-[#3A1B2A] sm:max-w-[235px] sm:text-xs">
+                              <div className="bubble-3d relative max-w-[180px] rounded-2xl border border-[#DFB98A] bg-white/98 px-2.5 py-1.5 text-left text-[10.5px] font-bold leading-snug text-[#3A1B2A] sm:max-w-[225px] sm:text-[11.5px]">
                                 <span>{companion.comment}</span>
                               </div>
                             </>
                           ) : (
                             <>
-                              <div className="bubble-3d relative max-w-[185px] rounded-2xl border border-[#ECC9DC] bg-white/98 px-3 py-2 text-right text-[11px] font-bold leading-snug text-[#3A1B2A] sm:max-w-[235px] sm:text-xs">
+                              <div className="bubble-3d relative max-w-[180px] rounded-2xl border border-[#ECC9DC] bg-white/98 px-2.5 py-1.5 text-right text-[10.5px] font-bold leading-snug text-[#3A1B2A] sm:max-w-[225px] sm:text-[11.5px]">
                                 <span>{companion.comment}</span>
                               </div>
                               <img
                                 src={companion.imgSrc}
                                 alt={companion.imgAlt}
                                 draggable={false}
-                                className="animate-float-slow h-16 w-16 shrink-0 object-contain drop-shadow-[0_10px_14px_rgba(169,45,91,0.2)] sm:h-20 sm:w-20"
+                                className="animate-float-slow h-13 w-13 shrink-0 object-contain drop-shadow-[0_8px_12px_rgba(169,45,91,0.18)] sm:h-16 sm:w-16"
                               />
                             </>
                           )}

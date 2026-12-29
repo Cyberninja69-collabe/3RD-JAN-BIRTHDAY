@@ -232,17 +232,17 @@ export const DEFAULT_BIRTHDAY_CONFIG: BirthdayConfig = {
     heading: 'A Letter For {{name}}',
     salutation: 'Dear {{name}},',
     paragraphs: [
-      'Pata hai, ye letter likhne baithne se pehle maine bahut socha tha ki aakhir shuruaat kahan se karun. Tumhari tareef karna bhi koi aasaan kaam thodi hai, Madam Ji! Itni saari baatein hain ki samajh hi nahi aa raha tha pehle kya likhun aur kya chhodun. Khair, bhool-chook maaf. Let\'s start!',
-      'Dekho, tumhari baat ho aur khubsurti ki nahi, ye nahi ho sakta! Toh wahi se maine bhi start kar diya. Sabse pehle tumhari aankhein! Seriously, itni pyaari aankhein hain tumhari ki kabhi-kabhi bas dekhta hi reh jaata hoon. Tum khud dekh lo, Chanda Mama mein bhi daag hai, lekin tum mein toh woh bhi nahi. Aur tumhari smile toh alag hi level hai. Tumne Bhagwan ko bhi daanta hoga, pakka likhwa lo, tabhi itne aaram se tumko banaya hai!',
-      'Waise, Madam Ji, kuch complaints bhi hain! Snapchat delete karke baithi ho, messages dekhkar kabhi-kabhi gayab ho jaati ho. Ab main kya samjhun? Naya boyfriend mil gaya hai ya Naman ka call aa raha hai? Inhi mein se kuch hoga, varna... let me guess, shaadi toh nahi ho rahi aapki? 😂',
-      'Aur ek baat, tumhare aur Naman ke naam ko mila kar ek naam socha hai — AAV-MAN!',
+      'Pata hai, ye letter likhne se pehle maine bahut socha tha ki shuruaat kahan se karun. Tumhari tareef karna aasaan thodi hai, Madam Ji! Samajh hi nahi aa raha tha pehle kya likhun aur kya chhodun. Khair, bhool-chook maaf. Let\'s start!',
+      'Dekho, tumhari baat ho aur khubsurti ki nahi, ye nahi ho sakta! Sabse pehle tumhari aankhein—seriously itni pyaari hain ki kabhi-kabhi bas dekhta hi reh jaata hoon. Tumne Bhagwan ko bhi daanta hoga, pakka likhwa lo, tabhi itne aaram se tumko banaya hai!',
+      'Waise pata hai, ek koi ladki hai jo Snapchat delete karke baithi hai, messages dekhkar kabhi-kabhi gayab ho jaati hai. Ab main kya samjhun? Naya boyfriend mil gaya ya Naman ka call aa raha hai? Varna... let me guess, shaadi toh nahi ho rahi aapki? 😂',
+      'Waise AAV-MAN naam kaisa lag raha hai??',
       'Well, back on the topic!',
-      'Ek memory jo main shayad kabhi nahi bhoolunga, woh hai 22 August 2026, 9:26 PM. Tumhara woh "I HATE U" wala jhooth! Itna ajeeb idea tha, like seedha-seedha nahi bola gaya, toh jhooth bol rahi ho? Wahh! Aur sach bataun, us waqt jitni khushi hui thi, woh words mein explain karna mushkil hai.',
-      'Kabhi-kabhi sochta hoon ki tum saamne hoti ho toh main itna chup kyun ho jaata hoon. Ghar par toh poori planning hoti hai ki aaj ye bolunga, woh bolunga, lekin tumhare aate hi sab gayab! Bas ek din, {{name}}, sirf ek din tumhare saath spend karna hai, masti karni hai, ghoomna hai!',
-      'Aur haan, Snapchat ke liye genuinely sorry. Meri wajah se tumhe itni problem hui. Aur meri taraf se ek bada sa THANK YOU — meri life mein aane aur itni saari achhi memories dene ke liye.',
-      'Mushkil se mere paas 2 saal bache hain, ismein toh khone wala hoon tumko... Par college ke baad bhool toh nahi jaogi na? Aur haan, ek promise yaad hai? Maine kaha tha na, chahe kuch bhi ho jaaye, main tumhe kabhi nahi bhoolunga. I meant every word of it.',
+      'Ek memory jo shayad kabhi nahi bhoolunga — 22 August 2026, 9:26 PM. Tumhara woh "I HATE U" wala jhooth! Seedha-seedha nahi bola gaya toh jhooth bol rahi ho? Wahh! Sach bataun, us waqt jo khushi hui thi, explain karna mushkil hai.',
+      'Kabhi-kabhi sochta hoon ki tum saamne hoti ho toh itna chup kyun ho jaata hoon. Ghar pe poori planning hoti hai ki aaj ye bolunga, woh bolunga—par tumhare aate hi sab gayab!',
+      'Waise beakal ladki, maine tumse 2 cheezein maangi thi—abhi tak nahi mili! 1. Tumhari aankhon ka map — kabhi khayi mein gir gaya toh bahar kaise aaunga? 2. Rent! Mere dimaag mein itni jagah jo occupy kar rahi ho, uska rent kab de rahi ho? 😂',
+      'Mushkil se 2 saal bache hain, ismein toh nahi khone wala hoon tumko... Par college ke baad bhool toh nahi jaogi na? Ek promise yaad hai na—chahe kuch bhi ho jaaye, main tumhe kabhi nahi bhoolunga. I meant every word of it.',
       'Bas hamesha aise hi rehna — thodi funny, thodi pagal aur meri favourite!',
-      'Aur haan, birthday hai toh aaj ke din gussa thoda kam karna. Baaki Naman se bol dunga, bacha karwa dena! (IS WALE KE LIYE SACCHI SORRY!) 😂',
+      'Aur haan, birthday hai toh aaj gussa thoda kam karna. Baaki Naman ko bol dunga, tumhare ghar aa jaayega—akela feel nahi karogi na! (IS WALE KE LIYE SACCHI SORRY!) 😂',
     ],
     shayari: [
       'Dimaag thoda chhota hai, par gussa full toofan hai,',
@@ -396,7 +396,7 @@ export const DEFAULT_BIRTHDAY_CONFIG: BirthdayConfig = {
   },
 };
 
-export const CONFIG_STORAGE_KEY = 'birthday-surprises-config-v16';
+export const CONFIG_STORAGE_KEY = 'birthday-surprises-config-v17';
 
 export function loadStoredConfig(): BirthdayConfig {
   if (typeof window === 'undefined') {
