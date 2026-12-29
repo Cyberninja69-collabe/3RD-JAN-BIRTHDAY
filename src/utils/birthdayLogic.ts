@@ -38,25 +38,25 @@ export const NO_REACTION_SEQUENCE: NoReactionStep[] = [
   {
     mood: 'shocked',
     pinkClip: 'angry',
-    bubble: 'Wait—"Not Yet"?! After all that effort, straight rejected?!',
-    helperLine: 'Are you sure? Think once more... I’m dramatic when ignored!',
+    bubble: 'Wait—"Not Yet"?! Itni mehnat ke baad seedha reject kar diya?',
+    helperLine: 'Ek baar aur soch lo Madam Ji... ignore hone pe full drama karta hoon!',
   },
   {
     mood: 'loving',
     pinkClip: 'hug_heart',
-    bubble: 'Even with a heart this big, still pressing "Not Yet"?',
-    helperLine: 'Who says no to free surprises?!',
+    bubble: 'Even with a heart this big, abhi bhi "Not Yet"?',
+    helperLine: 'Free surprises ko kaun mana karta hai yaar?!',
   },
   {
     mood: 'dramatic_crying',
     pinkClip: 'pout_side',
-    bubble: '"Not Yet" again?! *dramatic tears unlocked*',
-    helperLine: 'Last warning... one more tap and I’m picking you up myself!',
+    bubble: 'Phir se "Not Yet"?! *full rona-dhona mode ON*',
+    helperLine: 'Last warning... ek aur tap aur utha ke seedha YES pe le jaunga!',
   },
   {
     mood: 'celebrating',
     pinkClip: 'hop',
-    bubble: 'Alright, enough teasing—dropping you straight onto YES!',
+    bubble: 'Chalo bahut ho gaya—dropping you straight onto YES!',
     helperLine: 'Hold on tight...',
   },
 ];

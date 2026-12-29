@@ -176,17 +176,17 @@ export const ChoiceScene: React.FC<ChoiceSceneProps> = ({
         {accepted
           ? 'Yay! Surprise Mode Officially On!'
           : playingCarry
-            ? 'Hold On, Watch This!'
+            ? 'Ruko Zara, Ye Dekho!'
             : noCount === 3
-              ? 'Really? "Not Yet" Again?!'
+              ? 'Sach Mein Phir Se "Not Yet"?!'
               : config.choice.headline}
       </h2>
 
       <p className="mt-2.5 max-w-md text-[16px] font-medium leading-relaxed text-[#564A6A] sm:text-lg">
         {accepted
-          ? 'Good vibes, a few laughs, and zero boring moments—let’s begin!'
+          ? 'Good vibes, full masti aur zero boring moments—chalo shuru karte hain!'
           : playingCarry
-            ? 'Taking you straight to YES—no excuses allowed!'
+            ? 'Seedha YES pe le ja raha hoon—koi bahana nahi chalega!'
             : config.choice.question}
       </p>
 
@@ -219,7 +219,7 @@ export const ChoiceScene: React.FC<ChoiceSceneProps> = ({
             config={config}
             blueMood="celebrating"
             pinkClip="excited_halo"
-            speechBubble="That’s more like it! Let’s open your letter first! 💖"
+            speechBubble="Yeh hui na baat! Chalo pehle tumhara letter kholte hain! 💖"
             excited
           />
 

@@ -211,14 +211,14 @@ export const DEFAULT_BIRTHDAY_CONFIG: BirthdayConfig = {
     ctaLabel: 'OPEN MY SURPRISE',
   },
   choice: {
-    headline: 'One Quick Question First!',
+    headline: 'Ek Quick Sawal Pehle!',
     question:
-      'Are you ready for a few surprises, inside jokes, and maybe a little teasing from me?',
+      'Ready ho thode surprises, inside jokes aur halki si taang-kheechni ke liye?',
     yesLabel: 'YES, SHOW ME!',
     noLabel: 'Not Yet',
   },
   envelope: {
-    prompt: 'Tap the wax seal to open the letter I sent you',
+    prompt: 'Badi mushkil aur shiddat se likha hai—wax seal pe tap karke kholo!',
     message: '3rd January feels even brighter knowing you are smiling while reading this.',
     signature: 'For {{name}}, from me',
     continueLabel: 'ENTER SURPRISE WORLD',
@@ -229,13 +229,20 @@ export const DEFAULT_BIRTHDAY_CONFIG: BirthdayConfig = {
       'Explore all six chapters: open my wax-sealed letter, match stickers to fill the Golden Key, unlock our Memory Book, unwrap your VIP Pass, make a wish, and open one last funny prank!',
   },
   letter: {
-    heading: 'A Letter for {{name}}',
+    heading: 'A Letter For {{name}}',
     salutation: 'Dear {{name}},',
     paragraphs: [
-      'Happy 14th Birthday! Yeh chhota sa letter maine khud likh ke tumhe bheja hai, kyunki kuch baatein saamne bolne se zyada yahan likhna easy lagta hai. Pata nahi kaise hota hai, par jaise hi tum aati ho ya baat shuru hoti hai, time kahan nikal jaata hai bilkul pata hi nahi chalta—5 minute seedha 1 ghanta ban jaate hain!',
-      'Aur ek baat genuinely bolun—tum sach mein bahut sundar lagti ho, {{name}}. Specially tumhari aankhein. Mujhe hi pata hai jab bhi baat hoti hai, mera dhyaan bas tumhari aankhon pe hi ruk jaata hai. Bina try kiye tum poora din better bana deti ho.',
-      'Achha, itni tareef ke baad zyada hawa mein mat udna! 😂 Aur haan, beech-beech mein maine jo chhedna shuru kar diya—jaise "haan haan tumhare paas toh Naman ya Aarav hai hi, mere mein kya hai!"—aur uspe tum jo instant chidh jaati ho na, woh reaction dekhne mein alag hi maza aata hai hahaha! Mazak karta hoon yaar, par honestly, tumse zyada funny aur real insaan mujhe koi aur nahi mila.',
-      'Aaj 3rd January ko bas itna chahta hoon ki aane wala saal bahut saari khushiyan, full laughter, aur zero stress leke aaye. Hamesha aise hi cute, thodi dramatic, aur apne best version mein rehna!',
+      'Pata hai, ye letter likhne baithne se pehle maine bahut socha tha ki aakhir shuruaat kahan se karun. Tumhari tareef karna bhi koi aasaan kaam thodi hai, Madam Ji! Itni saari baatein hain ki samajh hi nahi aa raha tha pehle kya likhun aur kya chhodun. Khair, bhool-chook maaf. Let\'s start!',
+      'Dekho, tumhari baat ho aur khubsurti ki nahi, ye nahi ho sakta! Toh wahi se maine bhi start kar diya. Sabse pehle tumhari aankhein! Seriously, itni pyaari aankhein hain tumhari ki kabhi-kabhi bas dekhta hi reh jaata hoon. Tum khud dekh lo, Chanda Mama mein bhi daag hai, lekin tum mein toh woh bhi nahi. Aur tumhari smile toh alag hi level hai. Tumne Bhagwan ko bhi daanta hoga, pakka likhwa lo, tabhi itne aaram se tumko banaya hai!',
+      'Waise, Madam Ji, kuch complaints bhi hain! Snapchat delete karke baithi ho, messages dekhkar kabhi-kabhi gayab ho jaati ho. Ab main kya samjhun? Naya boyfriend mil gaya hai ya Naman ka call aa raha hai? Inhi mein se kuch hoga, varna... let me guess, shaadi toh nahi ho rahi aapki? 😂',
+      'Aur ek baat, tumhare aur Naman ke naam ko mila kar ek naam socha hai — AAV-MAN!',
+      'Well, back on the topic!',
+      'Ek memory jo main shayad kabhi nahi bhoolunga, woh hai 22 August 2026, 9:26 PM. Tumhara woh "I HATE U" wala jhooth! Itna ajeeb idea tha, like seedha-seedha nahi bola gaya, toh jhooth bol rahi ho? Wahh! Aur sach bataun, us waqt jitni khushi hui thi, woh words mein explain karna mushkil hai.',
+      'Kabhi-kabhi sochta hoon ki tum saamne hoti ho toh main itna chup kyun ho jaata hoon. Ghar par toh poori planning hoti hai ki aaj ye bolunga, woh bolunga, lekin tumhare aate hi sab gayab! Bas ek din, {{name}}, sirf ek din tumhare saath spend karna hai, masti karni hai, ghoomna hai!',
+      'Aur haan, Snapchat ke liye genuinely sorry. Meri wajah se tumhe itni problem hui. Aur meri taraf se ek bada sa THANK YOU — meri life mein aane aur itni saari achhi memories dene ke liye.',
+      'Mushkil se mere paas 2 saal bache hain, ismein toh khone wala hoon tumko... Par college ke baad bhool toh nahi jaogi na? Aur haan, ek promise yaad hai? Maine kaha tha na, chahe kuch bhi ho jaaye, main tumhe kabhi nahi bhoolunga. I meant every word of it.',
+      'Bas hamesha aise hi rehna — thodi funny, thodi pagal aur meri favourite!',
+      'Aur haan, birthday hai toh aaj ke din gussa thoda kam karna. Baaki Naman se bol dunga, bacha karwa dena! (IS WALE KE LIYE SACCHI SORRY!) 😂',
     ],
     shayari: [
       'Dimaag thoda chhota hai, par gussa full toofan hai,',
@@ -245,7 +252,7 @@ export const DEFAULT_BIRTHDAY_CONFIG: BirthdayConfig = {
     ],
     psSecret:
       'P.S. Zyada blush mat karo—abhi aage aur bhi surprises hain! 😂',
-    closing: 'I hope yeh padh ke tumhare chehre pe ek badi si smile aa gayi ho.',
+    closing: 'Happy Birthday, {{name}}! ❤️',
   },
   memoryBook: DEFAULT_MEMORY_BOOK_ENTRIES,
   memories: [],
@@ -389,7 +396,7 @@ export const DEFAULT_BIRTHDAY_CONFIG: BirthdayConfig = {
   },
 };
 
-export const CONFIG_STORAGE_KEY = 'birthday-surprises-config-v15';
+export const CONFIG_STORAGE_KEY = 'birthday-surprises-config-v16';
 
 export function loadStoredConfig(): BirthdayConfig {
   if (typeof window === 'undefined') {

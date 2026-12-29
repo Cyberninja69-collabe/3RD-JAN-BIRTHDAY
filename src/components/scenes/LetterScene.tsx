@@ -152,7 +152,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
         kind: 'pink',
         imgSrc: config.media.cutouts.pink.shy,
         imgAlt: 'Shy smiling pink mascot',
-        comment: 'Sach mein, 5 minute seedha 1 ghanta ban jaate hain 🥺💖',
+        comment: 'Chalo Madam Ji, bhool-chook maaf—start karte hain! 🥺',
       };
     }
     if (idx === 1) {
@@ -161,7 +161,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
         kind: 'blue',
         imgSrc: config.media.cutouts.blue.shocked,
         imgAlt: 'Surprised blue mascot',
-        comment: 'Whoa, aankhon wali line! Straight from the heart 😂✨',
+        comment: 'Whoa! Chanda Mama mein daag wali line solid thi 😂✨',
       };
     }
     if (idx === 2) {
@@ -170,10 +170,106 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
         kind: 'pink',
         imgSrc: config.media.cutouts.pink.hug_heart,
         imgAlt: 'Pink mascot hugging a heart',
-        comment: 'Oho Naman-Aarav joke! Pakka abhi gussa aa gaya hoga 😂💕',
+        comment: 'Oho! Naman + shaadi joke? Ab pakka gussa aayega 😂',
       };
     }
     return null;
+  };
+
+  const renderStyledParagraph = (rawText: string, idx: number) => {
+    const text = formatTemplateText(rawText, config.recipientName);
+
+    // Highlight "Let's start!" as a bigger accent punchline at the end of paragraph 0
+    if (idx === 0 && text.includes("Let's start!")) {
+      const [before] = text.split("Let's start!");
+      return (
+        <>
+          <p>{before.trim()}</p>
+          <p className="font-display mt-2 text-center text-lg font-bold tracking-wide text-[#B82E63] sm:text-xl">
+            Let&apos;s start! ✨
+          </p>
+        </>
+      );
+    }
+
+    // Highlight "AAV-MAN!" and attach the cropped BATMAN VS AAV-MAN sticker cleanly
+    if (text.includes('AAV-MAN!')) {
+      const [before, after] = text.split('AAV-MAN!');
+      return (
+        <>
+          <p>
+            {before}
+            <strong className="font-bold text-[#B82E63]">AAV-MAN!</strong>
+            {after}
+          </p>
+          <div
+            data-testid="batman-vs-aavman-card"
+            className="mx-auto mt-3.5 flex w-full max-w-[300px] flex-col items-center rounded-2xl border border-[#E7C699] bg-gradient-to-b from-[#FFF9FB] to-[#FFF4E8] px-3.5 py-3 text-center shadow-[0_10px_22px_-14px_rgba(120,44,72,0.3)] sm:max-w-[340px]"
+          >
+            <p className="font-display text-sm font-bold tracking-wide text-[#3A1B2A] sm:text-base">
+              BATMAN <span className="text-[#C8325D]">VS</span>{' '}
+              <span className="text-[#B82E63]">AAV-MAN</span>
+            </p>
+            <p className="text-[11px] font-medium italic text-[#8A5169]">
+              (Naman + {config.recipientName})
+            </p>
+            <img
+              src="/assets/custom/batman_vs_aavman.png"
+              alt="Batman vs Aav-Man sticker"
+              draggable={false}
+              className="mt-2 h-auto w-[210px] object-contain drop-shadow-[0_10px_14px_rgba(58,27,42,0.18)] sm:w-[260px]"
+            />
+            <p className="mt-2 text-[12px] leading-snug text-[#4B2B39] sm:text-[13px]">
+              Kaisa laga? Naam toh kaafi achha hai, bas zyada seriously mat le lena! 😂
+            </p>
+          </div>
+        </>
+      );
+    }
+
+    if (text === 'Well, back on the topic!') {
+      return (
+        <p className="font-display text-center text-sm font-semibold italic text-[#9E2B57] sm:text-[15px]">
+          Well, back on the topic!
+        </p>
+      );
+    }
+
+    if (text.includes('22 August 2026, 9:26 PM')) {
+      const [before, after] = text.split('22 August 2026, 9:26 PM');
+      return (
+        <p>
+          {before}
+          <strong className="font-bold text-[#8E1F4D]">22 August 2026, 9:26 PM</strong>
+          {after}
+        </p>
+      );
+    }
+
+    if (text.includes('THANK YOU')) {
+      const [before, after] = text.split('THANK YOU');
+      return (
+        <p>
+          {before}
+          <strong className="font-bold text-[#B66A17]">THANK YOU</strong>
+          {after}
+        </p>
+      );
+    }
+
+    if (text.includes('chahe kuch bhi ho jaaye, main tumhe kabhi nahi bhoolunga.')) {
+      const phrase = 'chahe kuch bhi ho jaaye, main tumhe kabhi nahi bhoolunga.';
+      const [before, after] = text.split(phrase);
+      return (
+        <p>
+          {before}
+          <strong className="font-bold text-[#8E1F4D]">{phrase}</strong>
+          {after}
+        </p>
+      );
+    }
+
+    return <p>{text}</p>;
   };
 
   return (
@@ -196,16 +292,16 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
       {stage !== 'open' ? (
         /* TRUE Z-ORDERED 3D ENVELOPE: POCKET (Z=18) > LETTER (Z=10->28) > BACK WALL (Z=0) */
         <div className="mx-auto flex max-w-2xl flex-col items-center py-4 text-center sm:py-8">
-          <p className="mb-20 max-w-sm text-[15px] font-medium text-[#6B4255] sm:mb-24 sm:text-base">
+          <p className="mb-20 max-w-sm text-[14.5px] font-medium leading-relaxed text-[#6B4255] sm:mb-24 sm:text-[15.5px]">
             {stage === 'sealed'
-              ? `A note I wrote just for you, ${config.recipientName}. Tap the wax seal to open!`
+              ? 'Badi mushkil aur poori shiddat se soch ke likha hai, Madam Ji! Wax seal pe tap karo kholne ke liye ✨'
               : stage === 'seal'
-                ? 'Breaking the burgundy wax seal...'
+                ? 'Wax seal khul raha hai...'
                 : stage === 'flap'
-                  ? 'Velvet flap is opening...'
+                  ? 'Velvet flap khul raha hai...'
                   : stage === 'rising'
-                    ? 'Your letter is sliding out from inside...'
-                    : 'Unfolding your note...'}
+                    ? 'Tumhara letter bahar aa raha hai...'
+                    : 'Note khol raha hoon...'}
           </p>
 
           <button
@@ -497,7 +593,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
               config={config}
               blueMood="loving"
               pinkClip="wave"
-              speechBubble="Go ahead and read it—honest words, zero cringe! 💖"
+              speechBubble="Aaram se padhna Madam Ji—badi shiddat se likha hai! 💖"
               compact
             />
           </div>
@@ -553,11 +649,12 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                 </div>
               </div>
 
-              <div className="space-y-6 text-[16px] leading-[1.82] text-[#3E2431] sm:text-[18px]">
+              <div className="space-y-4 text-[13.5px] leading-[1.68] text-[#3E2431] sm:text-[15px] sm:leading-[1.72]">
                 {config.letter.paragraphs.map((para, idx) => {
                   const visible = revealedCount > idx;
                   const companion = getCompanionForParagraph(idx);
                   const companionActive = visible && activeParaIndex >= idx;
+                  const isLastPara = idx === config.letter.paragraphs.length - 1;
 
                   return (
                     <div
@@ -570,20 +667,25 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                         visible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
                       }`}
                     >
-                      <p>{formatTemplateText(para, config.recipientName)}</p>
+                      {isLastPara ? (
+                        <p className="font-display mb-3 text-center text-lg font-bold text-[#B82E63] sm:text-xl">
+                          {formatTemplateText(config.letter.closing, config.recipientName)}
+                        </p>
+                      ) : null}
+                      {renderStyledParagraph(para, idx)}
 
-                      {/* Alternating Scroll Companion: crisp larger static PNG cutouts gliding from Right (pink) / Left (blue) */}
+                      {/* Alternating Scroll Companion: slightly smaller crisp PNG cutouts gliding from Right (pink) / Left (blue) */}
                       {companion ? (
                         <div
                           data-testid={`letter-companion-${companion.kind}-${idx}`}
-                          className={`mt-4 flex items-center gap-2.5 transition-all duration-700 ease-out sm:gap-3.5 ${
+                          className={`mt-2.5 flex items-center gap-2 transition-all duration-700 ease-out sm:gap-3 ${
                             companion.side === 'right' ? 'justify-end' : 'justify-start'
                           } ${
                             companionActive
                               ? 'translate-x-0 opacity-100'
                               : companion.side === 'right'
-                                ? 'translate-x-8 opacity-0'
-                                : '-translate-x-8 opacity-0'
+                                ? 'translate-x-6 opacity-0'
+                                : '-translate-x-6 opacity-0'
                           }`}
                         >
                           {companion.side === 'left' ? (
@@ -592,22 +694,22 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                                 src={companion.imgSrc}
                                 alt={companion.imgAlt}
                                 draggable={false}
-                                className="animate-float-gentle h-24 w-24 shrink-0 object-contain drop-shadow-[0_12px_16px_rgba(74,40,98,0.22)] sm:h-28 sm:w-28"
+                                className="animate-float-gentle h-16 w-16 shrink-0 object-contain drop-shadow-[0_10px_14px_rgba(74,40,98,0.2)] sm:h-20 sm:w-20"
                               />
-                              <div className="bubble-3d relative max-w-[188px] rounded-2xl border border-[#DFB98A] bg-white/98 px-3.5 py-2.5 text-left text-xs font-bold leading-snug text-[#3A1B2A] sm:max-w-[250px] sm:text-sm">
+                              <div className="bubble-3d relative max-w-[185px] rounded-2xl border border-[#DFB98A] bg-white/98 px-3 py-2 text-left text-[11px] font-bold leading-snug text-[#3A1B2A] sm:max-w-[235px] sm:text-xs">
                                 <span>{companion.comment}</span>
                               </div>
                             </>
                           ) : (
                             <>
-                              <div className="bubble-3d relative max-w-[188px] rounded-2xl border border-[#ECC9DC] bg-white/98 px-3.5 py-2.5 text-right text-xs font-bold leading-snug text-[#3A1B2A] sm:max-w-[250px] sm:text-sm">
+                              <div className="bubble-3d relative max-w-[185px] rounded-2xl border border-[#ECC9DC] bg-white/98 px-3 py-2 text-right text-[11px] font-bold leading-snug text-[#3A1B2A] sm:max-w-[235px] sm:text-xs">
                                 <span>{companion.comment}</span>
                               </div>
                               <img
                                 src={companion.imgSrc}
                                 alt={companion.imgAlt}
                                 draggable={false}
-                                className="animate-float-slow h-24 w-24 shrink-0 object-contain drop-shadow-[0_12px_16px_rgba(169,45,91,0.22)] sm:h-28 sm:w-28"
+                                className="animate-float-slow h-16 w-16 shrink-0 object-contain drop-shadow-[0_10px_14px_rgba(169,45,91,0.2)] sm:h-20 sm:w-20"
                               />
                             </>
                           )}
@@ -621,7 +723,7 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                 {config.letter.shayari && config.letter.shayari.length > 0 ? (
                   <div
                     data-testid="letter-shayari-card"
-                    className={`relative mx-auto mt-2 overflow-hidden rounded-2xl border border-[#DFB98A] bg-gradient-to-br from-[#FFF6F9] via-[#FFFCF7] to-[#FDF1F5] px-5 py-6 text-center shadow-[0_14px_28px_-18px_rgba(140,42,80,0.3)] transition-all duration-500 sm:px-8 ${
+                    className={`relative mx-auto mt-2 overflow-hidden rounded-2xl border border-[#DFB98A] bg-gradient-to-br from-[#FFF6F9] via-[#FFFCF7] to-[#FDF1F5] px-4 py-5 text-center shadow-[0_14px_28px_-18px_rgba(140,42,80,0.3)] transition-all duration-500 sm:px-7 ${
                       revealedCount >= totalLines
                         ? 'translate-y-0 opacity-100'
                         : 'translate-y-2 opacity-0'
@@ -631,11 +733,11 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-1.5 rounded-xl border border-dashed border-[#E8CAA0]/80"
                     />
-                    <p className="relative inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#A92D5B]">
+                    <p className="relative inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#A92D5B]">
                       <Feather className="h-3.5 w-3.5 text-[#C68E3F]" />
                       <span>A Little Shayari For You</span>
                     </p>
-                    <div className="font-display relative mt-3.5 space-y-1.5 text-[16px] font-medium italic leading-relaxed text-[#421B2D] sm:text-[18px]">
+                    <div className="font-display relative mt-3 space-y-1 text-[14.5px] font-medium italic leading-relaxed text-[#421B2D] sm:text-[16px]">
                       {config.letter.shayari.map((line, i) => (
                         <p key={i}>{formatTemplateText(line, config.recipientName)}</p>
                       ))}
@@ -661,11 +763,8 @@ export const LetterScene: React.FC<LetterSceneProps> = ({
                       : 'translate-y-2 opacity-0'
                   }`}
                 >
-                  <p className="font-display text-xl font-semibold text-[#421B2D] sm:text-2xl">
-                    {config.letter.closing}
-                  </p>
-                  <p className="mt-1.5 text-sm font-semibold text-[#A32C58]">
-                    — {config.senderName}
+                  <p className="font-display text-lg font-bold text-[#A32C58] sm:text-xl">
+                    {config.senderName} ❤️
                   </p>
                   <div className="mt-5 flex items-center justify-center">
                     <div className="relative z-10 h-18 w-18 overflow-hidden rounded-full border-2 border-[#DFB672] bg-gradient-to-b from-[#FFF8FB] to-[#FCE4EE] p-0.5 shadow-[0_10px_20px_-8px_rgba(140,42,80,0.3)] ring-2 ring-white/80 sm:h-22 sm:w-22">
